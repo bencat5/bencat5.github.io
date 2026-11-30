@@ -626,6 +626,12 @@ function renderPile() {
         el.addEventListener("click", function () { tapSpool(i); });
         cell.appendChild(el);
       }
+      if (r === visibleRows() - 1 && columns[c].length > visibleRows()) {
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = "+" + (columns[c].length - visibleRows());
+        cell.appendChild(badge);
+      }
       pileEl.appendChild(cell);
     }
   }

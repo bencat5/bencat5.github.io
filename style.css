@@ -156,9 +156,24 @@ body {
 }
 
 .cell {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 16px;
+  color: #2b2d42;
+  background: #edf2f4;
+  border-radius: 8px;
+  pointer-events: none;
 }
 
 .spool {
