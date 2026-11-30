@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thread Collector</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2b2d42">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Thread Collector</h1>
+  <p id="stats"></p>
+  <p id="levelInfo"></p>
+
+  <div id="settings">
+    <label>Picture
+      <select id="pictureSelect"></select>
+    </label>
+    <label>Slots
+      <select id="slotsSelect">
+        <option>3</option>
+        <option>4</option>
+        <option selected>5</option>
+        <option>6</option>
+        <option>7</option>
+        <option>8</option>
+        <option>9</option>
+        <option>10</option>
+        <option>11</option>
+        <option>12</option>
+      </select>
+    </label>
+    <label>Yarn per spool
+      <select id="capSelect">
+        <option>2</option>
+        <option>3</option>
+        <option selected>4</option>
+        <option>5</option>
+        <option>6</option>
+      </select>
+    </label>
+    <label>
+      <input type="checkbox" id="soundToggle" checked> Sound
+    </label>
+  </div>
+
+  <p id="progressText"></p>
+  <div id="progressBar"><div id="progressFill"></div></div>
+
+  <div id="board"></div>
+  <div id="slots"></div>
+  <div id="pile"></div>
+
+  <p id="status"></p>
+  <p id="note"></p>
+
+  <div id="buttons">
+    <button id="levelsBtn">Levels</button>
+    <button id="undo">Undo</button>
+    <button id="hint">Hint</button>
+    <button id="restart">Restart</button>
+    <button id="shuffle">New layout</button>
+    <button id="nextPic">Next picture</button>
+  </div>
+
+  <div id="win" class="hidden">
+    <div id="winCard">
+      <h2>You win! 🎉</h2>
+      <p id="winStars"></p>
+      <p id="winMoves"></p>
+      <button id="winNext">Next picture</button>
+    </div>
+  </div>
+
+  <div id="levelsMenu" class="hidden">
+    <div id="levelsCard">
+      <h2>Levels</h2>
+      <p id="levelsTotal"></p>
+      <div id="levelsGrid"></div>
+      <button id="levelsClose">Close</button>
+      <button id="levelsReset">Reset progress</button>
+    </div>
+  </div>
+  <script src="game.js"></script>
+    <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
