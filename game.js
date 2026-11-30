@@ -72,8 +72,116 @@ const pictures = [
     "BBRRRRRRBB",
     "BBBRRRRBBB",
     "BBBBBBBBBB"
+  ]},
+    { name: "Star", rows: [
+    "BBBYYBBB",
+    "BBBYYBBB",
+    "YYYYYYYY",
+    "BYYYYYYB",
+    "BBYYYYBB",
+    "BBYYYYBB",
+    "BYYBBYYB",
+    "BYBBBBYB"
+  ]},
+  { name: "Fish", rows: [
+    "BBBBBBBB",
+    "BBOOOBBO",
+    "BOOOOOOO",
+    "OOWBOOOO",
+    "OOOOOOOO",
+    "BOOOOOOO",
+    "BBOOOBBO",
+    "BBBBBBBB"
+  ]},
+  { name: "Tree", rows: [
+    "BBBYYBBB",
+    "BBBGGBBB",
+    "BBGGGGBB",
+    "BGGRGGGB",
+    "BBGGGGBB",
+    "BGGGGRGB",
+    "GGGGGGGG",
+    "BBBOOBBB"
+  ]},
+    { name: "Cat", rows: [
+    "OBBBBBBO",
+    "OOBBBBOO",
+    "OOOOOOOO",
+    "OOVOOVOO",
+    "OOOPPOOO",
+    "OWOOOOWO",
+    "BOOOOOOB",
+    "BBOOOOBB"
+  ]},
+  { name: "Duck", rows: [
+    "BBBYYBBB",
+    "BBYYYYBB",
+    "BBYVYYBB",
+    "BBYYOOOB",
+    "BBYYYYBB",
+    "BYYYYYYB",
+    "YYYYYYYY",
+    "BYYYYYYB"
+  ]},
+  { name: "Frog", rows: [
+    "BGGBBGGB",
+    "GWWGGWWG",
+    "GWVGGVWG",
+    "GGGGGGGG",
+    "GGGGGGGG",
+    "GRRRRRRG",
+    "BGGGGGGB",
+    "BGGBBGGB"
+  ]},
+  { name: "Pig", rows: [
+    "PPBBBBPP",
+    "PPPPPPPP",
+    "PPVPPVPP",
+    "PPPPPPPP",
+    "PPPOOPPP",
+    "PPORROPP",
+    "BPPPPPPB",
+    "BBPPPPBB"
+  ]},
+    { name: "Frog (20 x 20)", rows: [
+    "BBBBBBBBBBBBBBBBBBBB",
+    "BBBGGGGBBBBBBGGGGBBB",
+    "BBGWWWWGGGGGGWWWWGBB",
+    "BBGWWVVWGGGGWVVWWGBB",
+    "BBGWWVVWGGGGWVVWWGBB",
+    "BBGGWWWGGGGGGWWWGGBB",
+    "BGGGGGGGGGGGGGGGGGGB",
+    "GGGGGGGGGGGGGGGGGGGG",
+    "GGGGGGGGGGGGGGGGGGGG",
+    "GGPPGGGGGGGGGGGGPPGG",
+    "GGPPGGGGGGGGGGGGPPGG",
+    "GGGGGGGGGGGGGGGGGGGG",
+    "GGRRRRRRRRRRRRRRRRGG",
+    "GGGGRRRRRRRRRRRRGGGG",
+    "GGGGGGGGGGGGGGGGGGGG",
+    "BGGGGGGGGGGGGGGGGGGB",
+    "BBGGGGGGGGGGGGGGGGBB",
+    "BBGGGBBBBBBBBBBGGGBB",
+    "BGGGGGBBBBBBBBGGGGGB",
+    "BBBBBBBBBBBBBBBBBBBB"
   ]}
 ];
+
+// Makes a smaller copy of a picture (nearest pixel)
+function shrink(rows, n) {
+  const out = [];
+  for (let r = 0; r < n; r++) {
+    let line = "";
+    for (let c = 0; c < n; c++) {
+      line += rows[Math.floor(r * rows.length / n)][Math.floor(c * rows.length / n)];
+    }
+    out.push(line);
+  }
+  return out;
+}
+const bigFrog = pictures.find(function (p) { return p.name === "Frog (20 x 20)"; }).rows;
+pictures.push({ name: "Frog (12 x 12)", rows: shrink(bigFrog, 12) });
+pictures.push({ name: "Frog (16 x 16)", rows: shrink(bigFrog, 16) });
 
 // ---------- Settings and game variables ----------
 let slotCount = 5;
@@ -81,18 +189,28 @@ const PILE_COLS = 5; // how many spools can be picked at the start (the width of
 // The campaign. "pic" is the picture number (0 = Heart, 1 = Smiley, 2 = Flower,
 // 3 = Mushroom, 4 = Apple). To make your own level, add a line here.
 const levels = [
-  { pic: 0, slots: 6, cap: 4 },
+  { pic: 0, slots: 6, cap: 4 },   // 8x8
   { pic: 1, slots: 6, cap: 4 },
-  { pic: 2, slots: 5, cap: 4 },
+  { pic: 2, slots: 6, cap: 4 },
+  { pic: 5, slots: 6, cap: 4 },
   { pic: 3, slots: 5, cap: 4 },
-  { pic: 4, slots: 6, cap: 4 },
-  { pic: 0, slots: 4, cap: 4 },
-  { pic: 1, slots: 4, cap: 4 },
-  { pic: 2, slots: 4, cap: 4 },
-  { pic: 3, slots: 4, cap: 3 },
+  { pic: 6, slots: 5, cap: 4 },
+  { pic: 7, slots: 5, cap: 4 },
+  { pic: 8, slots: 5, cap: 4 },
+  { pic: 9, slots: 5, cap: 4 },
+  { pic: 11, slots: 5, cap: 4 },
+  { pic: 10, slots: 5, cap: 4 },
+  { pic: 4, slots: 6, cap: 4 },   // 10x10
   { pic: 4, slots: 5, cap: 4 },
-  { pic: 0, slots: 3, cap: 4 },
-  { pic: 4, slots: 4, cap: 3 }
+  { pic: 13, slots: 8, cap: 4 },  // 12x12
+  { pic: 13, slots: 6, cap: 4 },
+  { pic: 14, slots: 12, cap: 4 }, // 16x16
+  { pic: 14, slots: 10, cap: 4 },
+  { pic: 14, slots: 8, cap: 4 },
+  { pic: 14, slots: 6, cap: 4 },
+  { pic: 12, slots: 12, cap: 4 }, // 20x20
+  { pic: 12, slots: 10, cap: 4 },
+  { pic: 12, slots: 8, cap: 4 }
 ];
 
 let currentLevel = -1;  // -1 means free play
@@ -112,6 +230,7 @@ let wins = 0;
 let pulling = false;   // true while the yarn-pulling loop is running
 let pullToken = 0;     // changes to stop an old pulling loop
 const PULL_DELAY = 110; // milliseconds between yarn pieces (smaller = faster)let gameOver = false;
+let gameOver = false;
 let levelId = 0;       // changes whenever a level starts
 let hintIndex = -1;    // which pile spool is highlighted by Hint
 let pixelEls = [];     // the pixel squares on the screen
@@ -294,11 +413,12 @@ function buildState(size, cells, spools) {
 // ---------- Part 3: the solver ----------
 // Tries spool choices in the background.
 // Returns { result: "yes" | "no" | "unknown", move: first spool to pick }
-function solve(start, limit) {
+function solve(start, limit, maxMs) {
   const seen = new Set();
   let nodes = 0;
   let gaveUp = false;
   let firstMove = null;
+  const t0 = Date.now();
 
   function dfs(s, depth) {
     if (s.left === 0) return true;
@@ -313,7 +433,7 @@ function solve(start, limit) {
     seen.add(key);
 
     nodes++;
-    if (nodes > limit) {
+    if (nodes > limit || (maxMs && nodes % 100 === 0 && Date.now() - t0 > maxMs)) {
       gaveUp = true;
       return false;
     }
@@ -474,21 +594,40 @@ function renderSlots() {
   }
 }
 
+const MAX_VISIBLE_ROWS = 5; // how many spool rows you can see
+
+function visibleRows() {
+  return Math.min(state.rows, MAX_VISIBLE_ROWS);
+}
+
 function renderPile() {
   pileEl.innerHTML = "";
-  for (let i = 0; i < state.pile.length; i++) {
-    const sp = state.pile[i];
-    const cell = document.createElement("div");
-    cell.className = "cell";
-    if (sp) {
-      const el = makeSpoolEl(sp.color, sp.size);
-      el.dataset.index = i;
-      if (!isOpenSpool(state.pile, state.cols, state.rows, i)) el.classList.add("locked");
-      if (i === hintIndex) el.classList.add("hint");
-      el.addEventListener("click", function () { tapSpool(i); });
-      cell.appendChild(el);
+  // For each column: the spools still left, from top to bottom
+  const columns = [];
+  for (let c = 0; c < state.cols; c++) {
+    const list = [];
+    for (let r = 0; r < state.rows; r++) {
+      const i = r * state.cols + c;
+      if (state.pile[i]) list.push(i);
     }
-    pileEl.appendChild(cell);
+    columns.push(list);
+  }
+  for (let r = 0; r < visibleRows(); r++) {
+    for (let c = 0; c < state.cols; c++) {
+      const i = columns[c][r];
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      if (i !== undefined) {
+        const sp = state.pile[i];
+        const el = makeSpoolEl(sp.color, sp.size);
+        el.dataset.index = i;
+        if (!isOpenSpool(state.pile, state.cols, state.rows, i)) el.classList.add("locked");
+        if (i === hintIndex) el.classList.add("hint");
+        el.addEventListener("click", function () { tapSpool(i); });
+        cell.appendChild(el);
+      }
+      pileEl.appendChild(cell);
+    }
   }
   fitPile();
 }
@@ -499,9 +638,10 @@ function fitPile() {
   const gap = 4;
   const w = pileEl.clientWidth - 12;   // minus the padding
   const h = pileEl.clientHeight - 12;
+  const shown = visibleRows();
   const size = Math.max(22, Math.min(
     (w - gap * (state.cols - 1)) / state.cols,
-    (h - gap * (state.rows - 1)) / state.rows,
+    (h - gap * (shown - 1)) / shown,
     64
   ));
   pileEl.style.gridTemplateColumns = "repeat(" + state.cols + ", " + size + "px)";
@@ -709,29 +849,38 @@ function undo() {
   startPulling();   // carries on from the restored position
 }
 
+function showHint(r) {
+  if (r.result === "yes" && r.move !== null) {
+    hintsUsed++;
+    hintIndex = r.move;
+    renderPile();
+    statusEl.textContent = "Try the glowing spool.";
+  } else if (r.result === "no") {
+    statusEl.textContent = "No winning order exists from here. Try Undo.";
+  } else {
+    statusEl.textContent = "I can't find a win from here. It is probably lost. Try Undo.";
+  }
+}
+
 function hint() {
   if (gameOver) return;
   statusEl.textContent = "Thinking...";
   setTimeout(function () {
-    // Look ahead: let all the current pulling finish on a copy first
     const copy = cloneState(state);
     settle(copy);
     if (copy.left === 0) {
       statusEl.textContent = "You are about to win!";
       return;
     }
-
-    const r = solve(copy, 4000);
-    if (r.result === "yes" && r.move !== null) {
-      hintsUsed++;
-      hintIndex = r.move;
-      renderPile();
-      statusEl.textContent = "Try the glowing spool.";
-    } else if (r.result === "no") {
-      statusEl.textContent = "No winning order exists from here. Try Undo.";
-    } else {
-      statusEl.textContent = "I could not find a winning move in time.";
+    const r = solve(copy, 4000, 1500);
+    if (r.result !== "unknown") {
+      showHint(r);
+      return;
     }
+    statusEl.textContent = "Thinking harder...";
+    setTimeout(function () {
+      showHint(solve(copy, 40000, 4000));
+    }, 30);
   }, 30);
 }
 
