@@ -111,7 +111,7 @@ let moves = 0;
 let wins = 0;
 let pulling = false;   // true while the yarn-pulling loop is running
 let pullToken = 0;     // changes to stop an old pulling loop
-const PULL_DELAY = 70; // milliseconds between yarn pieces (smaller = faster)let gameOver = false;
+const PULL_DELAY = 110; // milliseconds between yarn pieces (smaller = faster)let gameOver = false;
 let levelId = 0;       // changes whenever a level starts
 let hintIndex = -1;    // which pile spool is highlighted by Hint
 let pixelEls = [];     // the pixel squares on the screen
@@ -749,7 +749,7 @@ function startPlay() {
   hintsUsed = 0;
   levelInfoEl.textContent = currentLevel >= 0
     ? "Level " + (currentLevel + 1) + " of " + levels.length
-    : "Free play";
+    : "Free play (no stars)";
   statusEl.textContent = "";
   noteEl.textContent = proven
     ? "Checked: this layout can be won ✓"
@@ -887,6 +887,14 @@ pictureSelect.addEventListener("change", freePlay);
 slotsSelect.addEventListener("change", freePlay);
 capSelect.addEventListener("change", freePlay);
 
+// The first level you haven't won yet
+function firstUnfinishedLevel() {
+  for (let i = 0; i < levels.length; i++) {
+    if (!(progress.stars[i] > 0)) return i;
+  }
+  return levels.length - 1;
+}
+
 function closeSettings() {
   settingsMenu.classList.add("hidden");
 }
@@ -903,4 +911,4 @@ window.addEventListener("resize", fitPile);
 
 loadGame();
 updateStats();
-newLayout();
+startLevelNumber(firstUnfinishedLevel());
