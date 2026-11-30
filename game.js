@@ -182,6 +182,15 @@ function shrink(rows, n) {
 const bigFrog = pictures.find(function (p) { return p.name === "Frog (20 x 20)"; }).rows;
 pictures.push({ name: "Frog (12 x 12)", rows: shrink(bigFrog, 12) });
 pictures.push({ name: "Frog (16 x 16)", rows: shrink(bigFrog, 16) });
+pictures.push({ name: "Heart (6 x 6)", rows: ["BRBBRB","RPRRRR","RRRRRR","BRRRRB","BBRRBB","BBBBBB"] });
+pictures.push({ name: "Star (6 x 6)", rows: ["BBYYBB","YYYYYY","BYYYYB","BYYYYB","BYBBYB","BBBBBB"] });
+pictures.push({ name: "Apple (6 x 6)", rows: ["BBGGBB","BRRRRB","RRPRRR","RRRRRR","BRRRRB","BBBBBB"] });
+pictures.push({ name: "Fish (6 x 6)", rows: ["BBBBBB","BOOOBO","OWOOOO","OOOOOO","BOOOBO","BBBBBB"] });
+pictures.push({ name: "Mushroom (6 x 6)", rows: ["BRRRRB","RWRRWR","RRRRRR","BBWWBB","BBWWBB","BBWWBB"] });
+pictures.push({ name: "Cat (6 x 6)", rows: ["OBBBBO","OOOOOO","OVOOVO","OOPPOO","BOOOOB","BBBBBB"] });
+pictures.push({ name: "Tree (6 x 6)", rows: ["BBGGBB","BGGGGB","GGRGGG","BGGGGB","BBOOBB","BBOOBB"] });
+pictures.push({ name: "Duck (6 x 6)", rows: ["BBYYBB","BYVYBB","BYYOOB","BYYYYB","YYYYYY","BYYYYB"] });
+pictures.push({ name: "Flower (6 x 6)", rows: ["BBPPBB","BPYYPB","BPYYPB","BBPPBB","BBGGBB","BGGGGB"] });
 
 // ---------- Settings and game variables ----------
 let slotCount = 5;
@@ -189,6 +198,21 @@ const PILE_COLS = 5; // how many spools can be picked at the start (the width of
 // The campaign. "pic" is the picture number (0 = Heart, 1 = Smiley, 2 = Flower,
 // 3 = Mushroom, 4 = Apple). To make your own level, add a line here.
 const levels = [
+  { pic: "Heart (6 x 6)", slots: 6, cap: 4 },     // 6x6 block
+  { pic: "Star (6 x 6)", slots: 6, cap: 4 },
+  { pic: "Apple (6 x 6)", slots: 5, cap: 4 },
+  { pic: "Fish (6 x 6)", slots: 5, cap: 4 },
+  { pic: "Tree (6 x 6)", slots: 5, cap: 4 },
+  { pic: "Duck (6 x 6)", slots: 4, cap: 4 },
+  { pic: "Flower (6 x 6)", slots: 4, cap: 4 },
+  { pic: "Cat (6 x 6)", slots: 4, cap: 4 },
+  { pic: "Mushroom (6 x 6)", slots: 4, cap: 4 },
+  { pic: "Heart (6 x 6)", slots: 3, cap: 4 },
+  { pic: "Fish (6 x 6)", slots: 3, cap: 4 },
+  { pic: "Duck (6 x 6)", slots: 3, cap: 4 },
+  { pic: "Apple (6 x 6)", slots: 2, cap: 4 },
+  { pic: "Cat (6 x 6)", slots: 2, cap: 4 },
+  { pic: "Mushroom (6 x 6)", slots: 2, cap: 4 },
   { pic: 0, slots: 6, cap: 4 },   // 8x8
   { pic: 1, slots: 6, cap: 4 },
   { pic: 2, slots: 6, cap: 4 },
@@ -957,7 +981,10 @@ function startLevelNumber(i) {
   currentLevel = i;
   retryBase = 0;
   const lv = levels[i];
-  pictureSelect.value = String(lv.pic);
+    const picNo = typeof lv.pic === "string"
+    ? pictures.findIndex(function (p) { return p.name === lv.pic; })
+    : lv.pic;
+  pictureSelect.value = String(picNo);
   slotsSelect.value = String(lv.slots);
   capSelect.value = String(lv.cap);
   closeLevels();
