@@ -374,3 +374,7 @@ h2 { margin: 0 0 8px; }
     width: min(70vw, 24dvh);
   }
 }
+
+.lvl.pattern {
+  background: #ffe8a3;
+}

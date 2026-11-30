@@ -1,9 +1,10 @@
-const CACHE = "thread-collector-v1";
+const CACHE = "thread-collector-v2";
 const FILES = [
   "./",
   "index.html",
   "style.css",
   "game.js",
+"pictures.js",
   "manifest.webmanifest",
   "icon-192.png",
   "icon-512.png"

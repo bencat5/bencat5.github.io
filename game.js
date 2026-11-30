@@ -1,12 +1,13 @@
 // =====================================================
 //  Thread Collector 2
-//  Part 1: colours and pictures
+//  The pictures are in their own file: pictures.js
+//  Part 1: colours, levels and patterns
 //  Part 2: the rules (no screen code, so the solver can reuse them)
 //  Part 3: the solver (plays the game in the background)
 //  Part 4: sound, drawing and playing
 // =====================================================
 
-// ---------- Part 1: colours and pictures ----------
+// ---------- Part 1: colours ----------
 const colors = {
   R: "#e63946", // red
   P: "#ffafcc", // pink
@@ -18,399 +19,18 @@ const colors = {
   W: "#f1faee"  // white
 };
 
-// One letter = one yarn pixel. Pictures can be any square size.
-// To add your own: copy one, change the letters, and give it a name.
-const pictures = [
-  { name: "Heart", rows: [
-    "BBBBBBBB",
-    "BRRBBRRB",
-    "RRPRRRRR",
-    "RRPRRRRR",
-    "BRRRRRRB",
-    "BBRRRRBB",
-    "BBBRRBBB",
-    "BBBBBBBB"
-  ]},
-  { name: "Smiley", rows: [
-    "BBYYYYBB",
-    "BYYYYYYB",
-    "YYVYYVYY",
-    "YYVYYVYY",
-    "YPYYYYPY",
-    "YYRRRRYY",
-    "BYYYYYYB",
-    "BBYYYYBB"
-  ]},
-  { name: "Flower", rows: [
-    "WWWPPWWW",
-    "WWPYYPWW",
-    "WPYYYYPW",
-    "WWPYYPWW",
-    "WWWPPWWW",
-    "WWGGGGWW",
-    "WGGWWGGW",
-    "GGWWWWGG"
-  ]},
-  { name: "Mushroom", rows: [
-    "BBBBBBBB",
-    "BBRRRRBB",
-    "BRRWWRRB",
-    "RRWRRWRR",
-    "RRRRRRRR",
-    "BBWWWWBB",
-    "BBWOOWBB",
-    "BBWWWWBB"
-  ]},
-  { name: "Apple (10 x 10)", rows: [
-    "BBBBBGGBBB",
-    "BBBBGGBBBB",
-    "BBRRGRRRBB",
-    "BRPRRRRRRB",
-    "BRRRRRRRRB",
-    "BRRRRRRRRB",
-    "BRRRRRRRRB",
-    "BBRRRRRRBB",
-    "BBBRRRRBBB",
-    "BBBBBBBBBB"
-  ]},
-    { name: "Star", rows: [
-    "BBBYYBBB",
-    "BBBYYBBB",
-    "YYYYYYYY",
-    "BYYYYYYB",
-    "BBYYYYBB",
-    "BBYYYYBB",
-    "BYYBBYYB",
-    "BYBBBBYB"
-  ]},
-  { name: "Fish", rows: [
-    "BBBBBBBB",
-    "BBOOOBBO",
-    "BOOOOOOO",
-    "OOWBOOOO",
-    "OOOOOOOO",
-    "BOOOOOOO",
-    "BBOOOBBO",
-    "BBBBBBBB"
-  ]},
-  { name: "Tree", rows: [
-    "BBBYYBBB",
-    "BBBGGBBB",
-    "BBGGGGBB",
-    "BGGRGGGB",
-    "BBGGGGBB",
-    "BGGGGRGB",
-    "GGGGGGGG",
-    "BBBOOBBB"
-  ]},
-    { name: "Cat", rows: [
-    "OBBBBBBO",
-    "OOBBBBOO",
-    "OOOOOOOO",
-    "OOVOOVOO",
-    "OOOPPOOO",
-    "OWOOOOWO",
-    "BOOOOOOB",
-    "BBOOOOBB"
-  ]},
-  { name: "Duck", rows: [
-    "BBBYYBBB",
-    "BBYYYYBB",
-    "BBYVYYBB",
-    "BBYYOOOB",
-    "BBYYYYBB",
-    "BYYYYYYB",
-    "YYYYYYYY",
-    "BYYYYYYB"
-  ]},
-  { name: "Frog", rows: [
-    "BGGBBGGB",
-    "GWWGGWWG",
-    "GWVGGVWG",
-    "GGGGGGGG",
-    "GGGGGGGG",
-    "GRRRRRRG",
-    "BGGGGGGB",
-    "BGGBBGGB"
-  ]},
-  { name: "Pig", rows: [
-    "PPBBBBPP",
-    "PPPPPPPP",
-    "PPVPPVPP",
-    "PPPPPPPP",
-    "PPPOOPPP",
-    "PPORROPP",
-    "BPPPPPPB",
-    "BBPPPPBB"
-  ]},
-    { name: "Frog (20 x 20)", rows: [
-    "BBBBBBBBBBBBBBBBBBBB",
-    "BBBGGGGBBBBBBGGGGBBB",
-    "BBGWWWWGGGGGGWWWWGBB",
-    "BBGWWVVWGGGGWVVWWGBB",
-    "BBGWWVVWGGGGWVVWWGBB",
-    "BBGGWWWGGGGGGWWWGGBB",
-    "BGGGGGGGGGGGGGGGGGGB",
-    "GGGGGGGGGGGGGGGGGGGG",
-    "GGGGGGGGGGGGGGGGGGGG",
-    "GGPPGGGGGGGGGGGGPPGG",
-    "GGPPGGGGGGGGGGGGPPGG",
-    "GGGGGGGGGGGGGGGGGGGG",
-    "GGRRRRRRRRRRRRRRRRGG",
-    "GGGGRRRRRRRRRRRRGGGG",
-    "GGGGGGGGGGGGGGGGGGGG",
-    "BGGGGGGGGGGGGGGGGGGB",
-    "BBGGGGGGGGGGGGGGGGBB",
-    "BBGGGBBBBBBBBBBGGGBB",
-    "BGGGGGBBBBBBBBGGGGGB",
-    "BBBBBBBBBBBBBBBBBBBB"
-  ]}
-];
-
-// Makes a smaller copy of a picture (nearest pixel)
-function shrink(rows, n) {
-  const out = [];
-  for (let r = 0; r < n; r++) {
-    let line = "";
-    for (let c = 0; c < n; c++) {
-      line += rows[Math.floor(r * rows.length / n)][Math.floor(c * rows.length / n)];
-    }
-    out.push(line);
-  }
-  return out;
-}
-const bigFrog = pictures.find(function (p) { return p.name === "Frog (20 x 20)"; }).rows;
-pictures.push({ name: "Frog (12 x 12)", rows: shrink(bigFrog, 12) });
-pictures.push({ name: "Frog (16 x 16)", rows: shrink(bigFrog, 16) });
-pictures.push({ name: "Heart (6 x 6)", rows: ["BRBBRB","RPRRRR","RRRRRR","BRRRRB","BBRRBB","BBBBBB"] });
-pictures.push({ name: "Star (6 x 6)", rows: ["BBYYBB","YYYYYY","BYYYYB","BYYYYB","BYBBYB","BBBBBB"] });
-pictures.push({ name: "Apple (6 x 6)", rows: ["BBGGBB","BRRRRB","RRPRRR","RRRRRR","BRRRRB","BBBBBB"] });
-pictures.push({ name: "Fish (6 x 6)", rows: ["BBBBBB","BOOOBO","OWOOOO","OOOOOO","BOOOBO","BBBBBB"] });
-pictures.push({ name: "Mushroom (6 x 6)", rows: ["BRRRRB","RWRRWR","RRRRRR","BBWWBB","BBWWBB","BBWWBB"] });
-pictures.push({ name: "Cat (6 x 6)", rows: ["OBBBBO","OOOOOO","OVOOVO","OOPPOO","BOOOOB","BBBBBB"] });
-pictures.push({ name: "Tree (6 x 6)", rows: ["BBGGBB","BGGGGB","GGRGGG","BGGGGB","BBOOBB","BBOOBB"] });
-pictures.push({ name: "Duck (6 x 6)", rows: ["BBYYBB","BYVYBB","BYYOOB","BYYYYB","YYYYYY","BYYYYB"] });
-pictures.push({ name: "Flower (6 x 6)", rows: ["BBPPBB","BPYYPB","BPYYPB","BBPPBB","BBGGBB","BGGGGB"] });
-// More 8 x 8 pictures
-pictures.push({ name: "Bunny", rows: ["BWWBBWWB","BWPBBPWB","BWPBBPWB","BWWWWWWB","WWVWWVWW","WWWPPWWW","BWWWWWWB","BBWWWWBB"] });
-pictures.push({ name: "Butterfly", rows: ["BVVBBVVB","VPVOOVPV","VVVOOVVV","BVVOOVVB","BPPOOPPB","PPPOOPPP","PYPOOPYP","BPPBBPPB"] });
-pictures.push({ name: "Ladybug", rows: ["GGGVVGGG","GGVVVVGG","GRRVVRRG","RVRRRRVR","RRRRRRRR","RRVRRVRR","GRRRRRRG","GGRRRRGG"] });
-pictures.push({ name: "Penguin", rows: ["BBVVVVBB","BVVVVVVB","BVWVVWVB","BVVOOVVB","VVWWWWVV","VVWWWWVV","BVWWWWVB","BOOBBOOB"] });
-// 9 x 9 animals
-pictures.push({ name: "Owl (9 x 9)", rows: ["BOBBBBBOB","BOOOOOOOB","OWWWOWWWO","OWVWOWVWO","OWWWYWWWO","OOOOYOOOO","BOOWWWOOB","BOOWWWOOB","BBYYBYYBB"] });
-pictures.push({ name: "Bear (9 x 9)", rows: ["BOOBBBOOB","OPOOOOOPO","OOOOOOOOO","OOVOOOVOO","OOOOOOOOO","OOOWWWOOO","OOWWVWWOO","BOOWWWOOB","BBOOOOOBB"] });
-pictures.push({ name: "Fox (9 x 9)", rows: ["OBBBBBBBO","OOBBBBBOO","OOOOOOOOO","OOOOOOOOO","OOVOOOVOO","WWOOOOOWW","WWWOOOWWW","BWWWVWWWB","BBBWWWBBB"] });
-pictures.push({ name: "Crab (9 x 9)", rows: ["RYRYYYRYR","RRRYYYRRR","YRYVYVYRY","YRYRYRYRY","YRRRRRRRY","RRRRRRRRR","RRRRRRRRR","YRRRRRRRY","RYRYYYRYR"] });
-pictures.push({ name: "Turtle (9 x 9)", rows: ["BBBYYYBBB","BBBVYVBBB","YYGGGGGYY","BGGOGOGGB","BGOGGGOGB","BGGOGOGGB","YYGGGGGYY","BBBGGGBBB","BBBBYBBBB"] });
-pictures.push({ name: "Bee (9 x 9)", rows: ["BBWWBWWBB","BWWWBWWWB","BWWVYVWWB","BYYYYYYYB","BVVVVVVVB","BYYYYYYYB","BVVVVVVVB","BBYYYYYBB","BBBBVBBBB"] });
-pictures.push({ name: "Octopus (9 x 9)", rows: ["BBPPPPPBB","BPPPPPPPB","PPPPPPPPP","PPVPPPVPP","PPPPPPPPP","PPPRRRPPP","PPPPPPPPP","PBPBPBPBP","PBPBPBPBP"] });
-pictures.push({ name: "Chick (9 x 9)", rows: ["BBBYYYBBB","BBYYYYYBB","BYYVYVYYB","BYYYOYYYB","YYYYYYYYY","YYYYYYYYY","BYYYYYYYB","BBYYYYYBB","BBOOBOOBB"] });
-// 10 x 10 pictures
-pictures.push({ name: "Strawberry (10 x 10)", rows: ["BBBGGGGBBB","BGGGGGGGGB","BRRGGGGRRB","RRRRRRRRRR","RRYRRRRYRR","RRRRRRRRRR","BRRYRRYRRB","BRRRRRRRRB","BBRRRRRRBB","BBBBRRBBBB"] });
-pictures.push({ name: "Carrot (10 x 10)", rows: ["BBGBGGBGBB","BBBGGGGBBB","BBBGGGGBBB","BBOOOOOOBB","BBYOOOOYBB","BBBOOOOBBB","BBBYOOYBBB","BBBOOOOBBB","BBBBOOBBBB","BBBBOOBBBB"] });
-pictures.push({ name: "Pear (10 x 10)", rows: ["BBGGOOGGBB","BBBYYYYBBB","BBBYYYYBBB","BBYYYYYYBB","BYYYYYYYYB","BYYYYYYYYB","YYYYYYYYYY","YYYYYYYYYY","BYYYYYYYYB","BBYYYYYYBB"] });
-pictures.push({ name: "Watermelon (10 x 10)", rows: ["BBBBBBBBBB","BBBBBBBBBB","RRRRRRRRRR","RRVRRRRVRR","RRRRVVRRRR","WRRRRRRRRW","GWRVRRVRWG","BGWRRRRWGB","BBGWWWWGBB","BBBGGGGBBB"] });
-pictures.push({ name: "Corn (10 x 10)", rows: ["BBBBYYBBBB","BBBYYYYBBB","BBBYOOYBBB","BBBYYYYBBB","BGBYYYYBGB","BGGYOOYGGB","BGGYYYYGGB","BBGGYYGGBB","BBGGGGGGBB","BBBGGGGBBB"] });
-pictures.push({ name: "Panda (10 x 10)", rows: ["BVVBBBBVVB","VVVWWWWVVV","BVWWWWWWVB","BWWWWWWWWB","WVVWWWWVVW","WWVWWWWVWW","WWWWVVWWWW","WWWWWWWWWW","BWWWWWWWWB","BBWWWWWWBB"] });
-pictures.push({ name: "Lion (10 x 10)", rows: ["BBOOOOOOBB","BOOOOOOOOB","OOOYYYYOOO","OOYYYYYYOO","OOYVYYVYOO","OOYYYYYYOO","OOYYVVYYOO","OOOYWWYOOO","BOOOOOOOOB","BBOOOOOOBB"] });
-pictures.push({ name: "Cherry (10 x 10)", rows: ["BBBBGGBBBB","BBBGBBGBBB","BBGBBBBGBB","BBGBBBBGBB","BRRRBBRRRB","RRRRRRRRRR","RWRRRRRRWR","RRRRRRRRRR","BRRRBBRRRB","BBBBBBBBBB"] });
-// 11 x 11 pictures
-pictures.push({ name: "Pineapple (11 x 11)", rows: ["BBBGBGBGBBB","BBBBGGGBBBB","BBBGGGGGBBB","BBBYYYYYBBB","BBYOYOYOYBB","BBYYOYOYYBB","BBYOYOYOYBB","BBYYOYOYYBB","BBYOYOYOYBB","BBYYOYOYYBB","BBBYYYYYBBB"] });
-pictures.push({ name: "Tomato (11 x 11)", rows: ["BBBBBGBBBBB","BBBGGGGGBBB","BBRRGGGRRBB","BRRRRGRRRRB","RRRRRRRRRRR","RWRRRRRRRWR","RRRRRRRRRRR","RRRRRRRRRRR","BRRRRRRRRRB","BBRRRRRRRBB","BBBBBBBBBBB"] });
-pictures.push({ name: "Eggplant (11 x 11)", rows: ["BBBBBGBBBBB","BBBBGGGBBBB","BBBGGGGGBBB","BBBVGVGVBBB","BBBVVVVVBBB","BBVVVVVVVBB","BBVVVVVVVBB","BVPVVVVVPVB","BVVVVVVVVVB","BVVVVVVVVVB","BBVVVVVVVBB"] });
-pictures.push({ name: "Broccoli (11 x 11)", rows: ["BBBGGGGGBBB","BBGGGGGGGBB","BGGYGGGYGGB","GGGGGGGGGGG","GYGGGYGGGYG","GGGGGGGGGGG","BGGGGGGGGGB","BBBGWWWGBBB","BBBBWWWBBBB","BBBBWWWBBBB","BBBBWWWBBBB"] });
-pictures.push({ name: "Orange (11 x 11)", rows: ["BBBBBGBBBBB","BBBBGGGBBBB","BBBOOOOOBBB","BBOOOOOOOBB","BOOOOOOOOOB","BOWOOOOOWOB","BOOOOOOOOOB","BOOOOOOOOOB","BBOOOOOOOBB","BBBOOOOOBBB","BBBBBBBBBBB"] });
-pictures.push({ name: "Monkey (11 x 11)", rows: ["BBBOOOOOBBB","BBOOOOOOOBB","BOOOOOOOOOB","OOOYYOYYOOO","OYOYVYVYOYO","OOOYYYYYOOO","BOYYYVYYYOB","BOYYYYYYYOB","BOYRRRRRYOB","BBOYYYYYOBB","BBBOOOOOBBB"] });
-pictures.push({ name: "Cow (11 x 11)", rows: ["BVBBBBBBBVB","BVVWWWWWVVB","BBWWWWWWWBB","BWWWWWWWWWB","BWVWWWWWVWB","BWWWWWWWWWB","BPPPPPPPPPB","BPVPPPPPVPB","BPPPPPPPPPB","BBPPPPPPPBB","BBBBBBBBBBB"] });
-pictures.push({ name: "Grapes (11 x 11)", rows: ["BBBBBGBBBBB","BBBGGGGGBBB","BVVVVVVVVVB","VPVVPVPVVPV","VVVVVVVVVVV","BVVPVVVPVVB","BVVVVVVVVVB","BBVVVPVVVBB","BBBVVVVVBBB","BBBBVVVBBBB","BBBBBVBBBBB"] });
-// 12 x 12 pictures
-pictures.push({ name: "Pumpkin (12 x 12)", rows: ["BBBBBGGBBBBB","BBBBBGGBBBBB","BBOOOOOOOOBB","BOOOOOOOOOOB","OOOOOOOOOOOO","OOYYOOOOYYOO","OOOYOOOOYOOO","OOOOOYYOOOOO","OOYOYYYYOYOO","OOOYYYYYYOOO","BOOOOOOOOOOB","BBOOOOOOOOBB"] });
-pictures.push({ name: "Mushroom (12 x 12)", rows: ["BBBBRRRRBBBB","BBRRRRRRRRBB","BRRWWRRWWRRB","RRRWWRRWWRRR","RWRRRRRRRRWR","RRRRRWWRRRRR","RRRRRRRRRRRR","BBBWWWWWWBBB","BBBWWWWWWBBB","BBBWVWWVWBBB","BBBWWWWWWBBB","BBWWWWWWWWBB"] });
-pictures.push({ name: "Pepper (12 x 12)", rows: ["BBBBBGGBBBBB","BBBBGGGGBBBB","BBRRRGGRRRBB","BRRRRRRRRRRB","RRRRRRRRRRRR","RWRRRRRRRRWR","RWRRRRRRRRWR","RRRRRRRRRRRR","RRRRRRRRRRRR","BRRRRRRRRRRB","BRRRRBBRRRRB","BBRRBBBBRRBB"] });
-pictures.push({ name: "Avocado (12 x 12)", rows: ["BBBBGGGGBBBB","BBBGYYYYGBBB","BBBGYYYYGBBB","BBGYYYYYYGBB","BBGYYYYYYGBB","BGYYYYYYYYGB","BGYYOOOOYYGB","BGYOOOOOOYGB","BGYOOOOOOYGB","BGYYOOOOYYGB","BBGYYYYYYGBB","BBBGGGGGGBBB"] });
-pictures.push({ name: "Tiger (12 x 12)", rows: ["BOOBBBBBBOOB","BOOOOOOOOOOB","OOOOVOOVOOOO","OOOOOOOOOOOO","VOOWVOOVWOOV","OOOOOOOOOOOO","VOOOOWWOOOOV","OOOWWPPWWOOO","VOOWWWWWWOOV","BOOOWWWWOOOB","BBOOOOOOOOBB","BBBOOOOOOBBB"] });
-pictures.push({ name: "Dog (12 x 12)", rows: ["BBBWWWWWWBBB","OOWWWWWWWWOO","OOWWWWWWWWOO","OOWVWWWWVWOO","OOWWWWWWWWOO","OOWWWWWWWWOO","BOWWWVVWWWOB","BBWWWWWWWWBB","BBWWWRRWWWBB","BBBWWRRWWBBB","BBBBWWWWBBBB","BBBBBBBBBBBB"] });
-pictures.push({ name: "Chicken (12 x 12)", rows: ["BBBBBRRBBBBB","BBBBRRRRBBBB","BBBWWWWWWBBB","BBWWWWWWWWBB","BBWVWWWWVWBB","BBWWWYYWWWBB","BWWWWRRWWWWB","WWWWWWWWWWWW","WWWWWWWWWWWW","BWWWWWWWWWWB","BBWWWWWWWWBB","BBBOOBBOOBBB"] });
-pictures.push({ name: "Radish (12 x 12)", rows: ["BBGBBGGBBGBB","BBBGBGGBGBBB","BBBBGGGGBBBB","BBBPPPPPPBBB","BBPPPPPPPPBB","BPPPPPPPPPPB","BPPPPPPPPPPB","BBWWWWWWWWBB","BBBWWWWWWBBB","BBBBWWWWBBBB","BBBBBWWBBBBB","BBBBBBBBBBBB"] });
-// 13 x 13 pictures
-pictures.push({ name: "Kiwi (13 x 13)", rows: ["BBBBOOOOOBBBB","BBOOGGGGGOOBB","BOGGGGGGGGGOB","BOGGGGVGGGGOB","OGGVGWWWGVGGO","OGGGWWWWWGGGO","OGVGWWWWWGVGO","OGGGWWWWWGGGO","OGGVGWWWGVGGO","BOGGGGVGGGGOB","BOGGGGGGGGGOB","BBOOGGGGGOOBB","BBBBOOOOOBBBB"] });
-pictures.push({ name: "Onion (13 x 13)", rows: ["BBBBBGBGBBBBB","BBBBBGGGBBBBB","BBBBBVVVBBBBB","BBBBVVPVVBBBB","BBBVVPVPVVBBB","BBVVPVVVPVVBB","BVVPVVPVVPVVB","BVVPVVPVVPVVB","BVVPVVPVVPVVB","BVVPVVVVVPVVB","BBVVPVVVPVVBB","BBBVVVVVVVBBB","BBBBYBYBYBBBB"] });
-pictures.push({ name: "Giraffe (13 x 13)", rows: ["BBBOBBBBBOBBB","BBBOBBBBBOBBB","BBBYYYYYYYBBB","OOBYYYYYYYBOO","BOYYOYYYOYYOB","BBYVYYYYYVYBB","BBYYYYOYYYYBB","BBYOYYYYYOYBB","BBBYYYYYYYBBB","BBBOOOOOOOBBB","BBBOVOOOVOBBB","BBBOOOOOOOBBB","BBBBOOOOOBBBB"] });
-pictures.push({ name: "Sheep (13 x 13)", rows: ["BBWWBWWWBWWBB","BWWWWWWWWWWWB","WWWWWWWWWWWWW","WWWPPPPPPPWWW","PPWPPPPPPPWPP","BWWPVPPPVPWWB","WWWPPPPPPPWWW","WWWPPPVPPPWWW","BWWWPPPPPWWWB","BWWWWWWWWWWWB","BBWWWWWWWWWBB","BBBVVBBBVVBBB","BBBVVBBBVVBBB"] });
-pictures.push({ name: "Jellyfish (13 x 13)", rows: ["BBBBPPPPPBBBB","BBPPPPPPPPPBB","BPPWPPPPPWPPB","BPWPPPPPPPWPB","PPPPPPPPPPPPP","PPPVPPPPPVPPP","PPPPPPPPPPPPP","PPPPPPPPPPPPP","BVBPBVPVBPBVB","BVBPBVPVBPBVB","BVBPBVPVBPBVB","BBBPBVBVBPBBB","BBBBBVBVBBBBB"] });
-pictures.push({ name: "Peach (13 x 13)", rows: ["BBBBGGBGGBBBB","BBBBBBOBBBBBB","BBBPPPPPPPBBB","BBPPPPPPPPPBB","BPPPPPOPPPPPB","BPPRPPOPPRPPB","PPRRPPOPPRRPP","PPRRPPOPPRRPP","PPPRPPPPPRPPP","BPPPPPPPPPPPB","BPPPPPPPPPPPB","BBPPPPPPPPPBB","BBBBPPPPPBBBB"] });
-// 14 x 14 pictures
-pictures.push({ name: "Zebra (14 x 14)", rows: ["BWWBBBVVBBBWWB","BWPWBVVVVBWPWB","BBWWWVVVVWWWBB","BBWVWWWWWWVWBB","BBWWVWWWWVWWBB","BBWWWWWWWWWWBB","BBWVVWWWWVVWBB","BBWWWWWWWWWWBB","BBBWVWWWWVWBBB","BBBWWWWWWWWBBB","BBBPPPPPPPPBBB","BBBPVPPPPVPBBB","BBBPPPPPPPPBBB","BBBBPPPPPPBBBB"] });
-pictures.push({ name: "Hippo (14 x 14)", rows: ["BVVBBBBBBBBVVB","BVVVVVVVVVVVVB","BBVVVVVVVVVVBB","BVVVVVVVVVVVVB","BVVWVVVVVVWVVB","BVVVVVVVVVVVVB","VVVVVVVVVVVVVV","VVVPPPPPPPPVVV","VVPPPPPPPPPPVV","VVPPVPPPPVPPVV","VVPPPPPPPPPPVV","BVVPPPPPPPPVVB","BVVPWWPPWWPVVB","BBVVVVVVVVVVBB"] });
-pictures.push({ name: "Beet (14 x 14)", rows: ["BBGGBBGGBBGGBB","BBBGGBGGBGGBBB","BBBBGGGGGGBBBB","BBBBBGGGGBBBBB","BBBVVVVVVVVBBB","BBVVVVVVVVVVBB","BVVPVVVVVVPVVB","BVPVVVVVVVVPVB","BVVVVVVVVVVVVB","BVVVVVVVVVVVVB","BBVVVVVVVVVVBB","BBBVVVVVVVVBBB","BBBBBVVVVBBBBB","BBBBBBVVBBBBBB"] });
-pictures.push({ name: "Lemon (14 x 14)", rows: ["BBBBBGGGGBBBBB","BBBBBBGGBBBBBB","BBBBYYYYYYBBBB","BBYYYYYYYYYYBB","BYYWYYYYYYWYYB","BYWYYYYYYYYWYB","YYYYYYYYYYYYYY","YYYYYYYYYYYYYY","BYYYYYYYYYYYYB","BYYYYYYYYYYYYB","BBYYYYYYYYYYBB","BBBBYYYYYYBBBB","BBBBBBYYBBBBBB","BBBBBBBBBBBBBB"] });
-pictures.push({ name: "Mouse (14 x 14)", rows: ["BWWWBBBBBBWWWB","WWPWWBBBBWWPWW","WPPPWBBBBWPPPW","WWPWWWWWWWWPWW","BWWWWWWWWWWWWB","BBWWWWWWWWWWBB","BBWWVWWWWVWWBB","BBWWWWWWWWWWBB","BBWWWWWWWWWWBB","BBBWWWPPWWWBBB","BBBWWWWWWWWBBB","BBBBWWRRWWBBBB","BBBBBWWWWBBBBB","BBBBBBBBBBBBBB"] });
-pictures.push({ name: "Deer (14 x 14)", rows: ["BYBYBBBBBBYBYB","BYYYBBBBBBYYYB","BBBYBBBBBBYBBB","BBBYOOOOOOYBBB","OOBOOOOOOOOBOO","BOOOOOOOOOOOOB","BBOOOOOOOOOOBB","BBOOVOOOOVOOBB","BBOOOOOOOOOOBB","BBBOOWWWWOOBBB","BBBOWWWWWWOBBB","BBBOWWVVWWOBBB","BBBBWWWWWWBBBB","BBBBBWWWWBBBBB"] });
-// 15 x 15 pictures
-pictures.push({ name: "Elephant (15 x 15)", rows: ["BBBBBPPPPPBBBBB","BPPPPPPPPPPPPPB","PPRRPPPPPPPRRPP","PRRRPPPPPPPRRRP","PRRRPVPPPVPRRRP","PRRRPPPPPPPRRRP","PPRRPPPPPPPRRPP","BPPPPPPPPPPPPPB","BBBBWPPPPPWBBBB","BBBBWPPPPPWBBBB","BBBBWBPPPBWBBBB","BBBBBBPPPBBBBBB","BBBBBBPPPBBBBBB","BBBBBBPPPBBBBBB","BBBBBBBPBBBBBBB"] });
-pictures.push({ name: "Raccoon (15 x 15)", rows: ["BVVBBBBBBBBBVVB","VVVVBBBBBBBVVVV","VPVVWWWWWWWVVPV","BVVWWWWWWWWWVVB","BWWWWWWWWWWWWWB","BWVVVVWWWVVVVWB","WVVWVVWWWVVWVVW","WVVVVVWWWVVVVVW","WWWWWWWWWWWWWWW","BWWWWWWVWWWWWWB","BWWWWWVVVWWWWWB","BBWWWWWWWWWWWBB","BBBWWWWWWWWWBBB","BBBBWWWWWWWBBBB","BBBBBBWWWBBBBBB"] });
-pictures.push({ name: "Bat (15 x 15)", rows: ["BBBBBVBBBVBBBBB","BBBBBVVBVVBBBBB","BBBBBVVVVVBBBBB","VBBBVVYVYVVBBBV","VVBBVVVVVVVBBVV","VVVBVVVVVVVBVVV","VVVVVVWVWVVVVVV","VVVVVVVVVVVVVVV","VVVVVVVVVVVVVVV","VPVVVVVVVVVVVPV","VBVVBVVVVVBVVBV","BBVBBVVVVVBBVBB","BBBBBBVVVBBBBBB","BBBBBBVBVBBBBBB","BBBBBBBBBBBBBBB"] });
-pictures.push({ name: "Pomegranate (15 x 15)", rows: ["BBBBBRBRBRBBBBB","BBBBBRRRRRBBBBB","BBBBRRRRRRRBBBB","BBRRRRRRRRRRRBB","BRRRRRRRRRRRRRB","BRRRPPPPPPPRRRB","RRRPWPWPWPWPRRR","RRRPPWPWPWPPRRR","RRRPWPWPWPWPRRR","RRRRPPPPPPPRRRR","BRRRRRRRRRRRRRB","BRRRRRRRRRRRRRB","BBRRRRRRRRRRRBB","BBBRRRRRRRRRBBB","BBBBBBBBBBBBBBB"] });
-pictures.push({ name: "Papaya (15 x 15)", rows: ["BBBBBGGGGGBBBBB","BBBBGOOOOOGBBBB","BBBGOOOOOOOGBBB","BBBGOOOOOOOGBBB","BBGOOOVVVOOOGBB","BBGOOVVVVVOOGBB","BGOOVVVVVVVOOGB","BGOOVVVVVVVOOGB","BGOOVVVVVVVOOGB","BGOOOVVVVVOOOGB","BGOOOOVVVOOOOGB","BGOOOOOOOOOOOGB","BBGOOOOOOOOOGBB","BBBGGOOOOOGGBBB","BBBBBGGGGGBBBBB"] });
-pictures.push({ name: "Cabbage (15 x 15)", rows: ["BBBBBGGGGGBBBBB","BBBGGGGWGGGGBBB","BBGGGGWGWGGGGBB","BGGGGWGWGWGGGGB","BGGGWGGWGGWGGGB","GGGWGGGWGGGWGGG","GGWGGGGWGGGGWGG","GGGGGGGWGGGGGGG","GGGWGGGWGGGWGGG","GGGGWGGWGGWGGGG","BGGGGGWWWGGGGGB","BGGGGGGWGGGGGGB","BBGGGGGGGGGGGBB","BBBGGGGGGGGGBBB","BBBBBGGGGGBBBBB"] });
-
 // ---------- Settings and game variables ----------
 let slotCount = 5;
 const PILE_COLS = 5; // how many spools can be picked at the start (the width of the pile)
-// The campaign. "pic" is the picture number (0 = Heart, 1 = Smiley, 2 = Flower,
-// 3 = Mushroom, 4 = Apple). To make your own level, add a line here.
-const levels = [
-  { pic: "Heart (6 x 6)", slots: 6, cap: 4 },     // 1-15: 6 x 6
-  { pic: "Star (6 x 6)", slots: 6, cap: 4 },
-  { pic: "Apple (6 x 6)", slots: 5, cap: 4 },
-  { pic: "Fish (6 x 6)", slots: 5, cap: 4 },
-  { pic: "Tree (6 x 6)", slots: 5, cap: 4 },
-  { pic: "Duck (6 x 6)", slots: 4, cap: 4 },
-  { pic: "Flower (6 x 6)", slots: 4, cap: 4 },
-  { pic: "Cat (6 x 6)", slots: 4, cap: 4 },
-  { pic: "Mushroom (6 x 6)", slots: 4, cap: 4 },
-  { pic: "Heart (6 x 6)", slots: 3, cap: 4 },
-  { pic: "Fish (6 x 6)", slots: 3, cap: 4 },
-  { pic: "Duck (6 x 6)", slots: 3, cap: 4 },
-  { pic: "Apple (6 x 6)", slots: 2, cap: 4 },
-  { pic: "Cat (6 x 6)", slots: 2, cap: 4 },
-  { pic: "Mushroom (6 x 6)", slots: 2, cap: 4 },
-  { pic: "Star", slots: 6, cap: 4 },              // 16-30: 8 x 8
-  { pic: "Heart", slots: 6, cap: 4 },
-  { pic: "Fish", slots: 5, cap: 4 },
-  { pic: "Duck", slots: 5, cap: 4 },
-  { pic: "Bunny", slots: 5, cap: 4 },
-  { pic: "Cat", slots: 4, cap: 4 },
-  { pic: "Mushroom", slots: 4, cap: 4 },
-  { pic: "Smiley", slots: 4, cap: 4 },
-  { pic: "Pig", slots: 4, cap: 4 },
-  { pic: "Penguin", slots: 4, cap: 4 },
-  { pic: "Butterfly", slots: 4, cap: 4 },
-  { pic: "Tree", slots: 3, cap: 4 },
-  { pic: "Frog", slots: 4, cap: 4 },
-  { pic: "Flower", slots: 4, cap: 4 },
-  { pic: "Ladybug", slots: 3, cap: 4 },
-  { pic: "Crab (9 x 9)", slots: 6, cap: 4 },      // 31-45: 9 x 9
-  { pic: "Octopus (9 x 9)", slots: 6, cap: 4 },
-  { pic: "Turtle (9 x 9)", slots: 6, cap: 4 },
-  { pic: "Bee (9 x 9)", slots: 6, cap: 4 },
-  { pic: "Owl (9 x 9)", slots: 6, cap: 4 },
-  { pic: "Bear (9 x 9)", slots: 6, cap: 4 },
-  { pic: "Chick (9 x 9)", slots: 5, cap: 4 },
-  { pic: "Fox (9 x 9)", slots: 6, cap: 4 },
-  { pic: "Crab (9 x 9)", slots: 2, cap: 4 },
-  { pic: "Turtle (9 x 9)", slots: 4, cap: 4 },
-  { pic: "Owl (9 x 9)", slots: 4, cap: 4 },
-  { pic: "Octopus (9 x 9)", slots: 2, cap: 4 },
-  { pic: "Bear (9 x 9)", slots: 4, cap: 4 },
-  { pic: "Fox (9 x 9)", slots: 4, cap: 4 },
-  { pic: "Bee (9 x 9)", slots: 4, cap: 4 },
-  { pic: "Apple (10 x 10)", slots: 8, cap: 4 },   // 46-60: 10 x 10
-  { pic: "Strawberry (10 x 10)", slots: 7, cap: 4 },
-  { pic: "Corn (10 x 10)", slots: 5, cap: 4 },
-  { pic: "Pear (10 x 10)", slots: 4, cap: 4 },
-  { pic: "Panda (10 x 10)", slots: 3, cap: 4 },
-  { pic: "Lion (10 x 10)", slots: 3, cap: 4 },
-  { pic: "Cherry (10 x 10)", slots: 7, cap: 4 },
-  { pic: "Apple (10 x 10)", slots: 4, cap: 4 },
-  { pic: "Carrot (10 x 10)", slots: 4, cap: 4 },
-  { pic: "Watermelon (10 x 10)", slots: 8, cap: 4 },
-  { pic: "Corn (10 x 10)", slots: 3, cap: 4 },
-  { pic: "Cherry (10 x 10)", slots: 6, cap: 4 },
-  { pic: "Strawberry (10 x 10)", slots: 4, cap: 4 },
-  { pic: "Carrot (10 x 10)", slots: 3, cap: 4 },
-  { pic: "Watermelon (10 x 10)", slots: 6, cap: 4 },
-  { pic: "Tomato (11 x 11)", slots: 8, cap: 4 },  // 61-75: 11 x 11
-  { pic: "Pineapple (11 x 11)", slots: 7, cap: 4 },
-  { pic: "Eggplant (11 x 11)", slots: 6, cap: 4 },
-  { pic: "Grapes (11 x 11)", slots: 6, cap: 4 },
-  { pic: "Orange (11 x 11)", slots: 4, cap: 4 },
-  { pic: "Monkey (11 x 11)", slots: 6, cap: 4 },
-  { pic: "Broccoli (11 x 11)", slots: 7, cap: 4 },
-  { pic: "Eggplant (11 x 11)", slots: 5, cap: 4 },
-  { pic: "Monkey (11 x 11)", slots: 5, cap: 4 },
-  { pic: "Tomato (11 x 11)", slots: 5, cap: 4 },
-  { pic: "Broccoli (11 x 11)", slots: 6, cap: 4 },
-  { pic: "Grapes (11 x 11)", slots: 4, cap: 4 },
-  { pic: "Cow (11 x 11)", slots: 8, cap: 4 },
-  { pic: "Pineapple (11 x 11)", slots: 4, cap: 4 },
-  { pic: "Cow (11 x 11)", slots: 7, cap: 4 },
-  { pic: "Pepper (12 x 12)", slots: 8, cap: 4 },  // 76-90: 12 x 12
-  { pic: "Pumpkin (12 x 12)", slots: 8, cap: 4 },
-  { pic: "Dog (12 x 12)", slots: 8, cap: 4 },
-  { pic: "Frog (12 x 12)", slots: 8, cap: 4 },
-  { pic: "Chicken (12 x 12)", slots: 7, cap: 4 },
-  { pic: "Avocado (12 x 12)", slots: 6, cap: 4 },
-  { pic: "Radish (12 x 12)", slots: 8, cap: 4 },
-  { pic: "Tiger (12 x 12)", slots: 5, cap: 4 },
-  { pic: "Mushroom (12 x 12)", slots: 6, cap: 4 },
-  { pic: "Pumpkin (12 x 12)", slots: 5, cap: 4 },
-  { pic: "Tiger (12 x 12)", slots: 4, cap: 4 },
-  { pic: "Frog (12 x 12)", slots: 5, cap: 4 },
-  { pic: "Avocado (12 x 12)", slots: 4, cap: 4 },
-  { pic: "Radish (12 x 12)", slots: 5, cap: 4 },
-  { pic: "Chicken (12 x 12)", slots: 4, cap: 4 },
-    { pic: "Kiwi (13 x 13)", slots: 12, cap: 4 },   // 91-105: 13 x 13
-  { pic: "Onion (13 x 13)", slots: 10, cap: 4 },
-  { pic: "Giraffe (13 x 13)", slots: 7, cap: 4 },
-  { pic: "Jellyfish (13 x 13)", slots: 10, cap: 4 },
-  { pic: "Sheep (13 x 13)", slots: 12, cap: 4 },
-  { pic: "Peach (13 x 13)", slots: 6, cap: 4 },
-  { pic: "Onion (13 x 13)", slots: 6, cap: 4 },
-  { pic: "Sheep (13 x 13)", slots: 10, cap: 4 },
-  { pic: "Jellyfish (13 x 13)", slots: 8, cap: 4 },
-  { pic: "Peach (13 x 13)", slots: 5, cap: 4 },
-  { pic: "Kiwi (13 x 13)", slots: 4, cap: 4 },
-  { pic: "Giraffe (13 x 13)", slots: 4, cap: 4 },
-  { pic: "Sheep (13 x 13)", slots: 7, cap: 4 },
-  { pic: "Jellyfish (13 x 13)", slots: 6, cap: 4 },
-  { pic: "Onion (13 x 13)", slots: 4, cap: 4 },
-  { pic: "Lemon (14 x 14)", slots: 12, cap: 4 },  // 106-120: 14 x 14
-  { pic: "Beet (14 x 14)", slots: 12, cap: 4 },
-  { pic: "Mouse (14 x 14)", slots: 6, cap: 4 },
-  { pic: "Hippo (14 x 14)", slots: 12, cap: 4 },
-  { pic: "Lemon (14 x 14)", slots: 7, cap: 4 },
-  { pic: "Mouse (14 x 14)", slots: 4, cap: 4 },
-  { pic: "Deer (14 x 14)", slots: 8, cap: 4 },
-  { pic: "Hippo (14 x 14)", slots: 10, cap: 4 },
-  { pic: "Deer (14 x 14)", slots: 7, cap: 4 },
-  { pic: "Beet (14 x 14)", slots: 8, cap: 4 },
-  { pic: "Zebra (14 x 14)", slots: 12, cap: 4 },
-  { pic: "Hippo (14 x 14)", slots: 8, cap: 4 },
-  { pic: "Lemon (14 x 14)", slots: 5, cap: 4 },
-  { pic: "Deer (14 x 14)", slots: 5, cap: 4 },
-  { pic: "Zebra (14 x 14)", slots: 10, cap: 4 },
-  { pic: "Bat (15 x 15)", slots: 12, cap: 4 },    // 121-135: 15 x 15
-  { pic: "Papaya (15 x 15)", slots: 8, cap: 4 },
-  { pic: "Cabbage (15 x 15)", slots: 4, cap: 4 },
-  { pic: "Elephant (15 x 15)", slots: 12, cap: 4 },
-  { pic: "Pomegranate (15 x 15)", slots: 7, cap: 4 },
-  { pic: "Raccoon (15 x 15)", slots: 7, cap: 4 },
-  { pic: "Elephant (15 x 15)", slots: 10, cap: 4 },
-  { pic: "Pomegranate (15 x 15)", slots: 6, cap: 4 },
-  { pic: "Bat (15 x 15)", slots: 5, cap: 4 },
-  { pic: "Raccoon (15 x 15)", slots: 6, cap: 4 },
-  { pic: "Papaya (15 x 15)", slots: 4, cap: 4 },
-  { pic: "Pomegranate (15 x 15)", slots: 5, cap: 4 },
-  { pic: "Elephant (15 x 15)", slots: 8, cap: 4 },
-  { pic: "Bat (15 x 15)", slots: 4, cap: 4 },
-  { pic: "Raccoon (15 x 15)", slots: 5, cap: 4 },
-  { pic: "Frog (16 x 16)", slots: 12, cap: 4 },   // 50-53: 16 x 16
-  { pic: "Frog (16 x 16)", slots: 10, cap: 4 },
-  { pic: "Frog (16 x 16)", slots: 8, cap: 4 },
-  { pic: "Frog (16 x 16)", slots: 6, cap: 4 },
-  { pic: "Frog (20 x 20)", slots: 12, cap: 4 },   // 54-56: 20 x 20
-  { pic: "Frog (20 x 20)", slots: 10, cap: 4 },
-  { pic: "Frog (20 x 20)", slots: 8, cap: 4 }
-];
+let levels = [];        // the campaign, built by buildLevels() when the game starts
 
 let currentLevel = -1;  // -1 means free play
-let progress = { stars: [], seeds: [] }; // stars per level, and the layout that worked
+let progress = { done: {}, layouts: {} }; // stars per level, and the layout that worked
 let retryBase = 0;      // where the search for a layout continues from
 let undosUsed = 0;
 let hintsUsed = 0;
 let capacity = 4;
-let pictureIndex = 0;
+let currentPic = null;  // the picture being played: { name, rows }
 
 let state = null;      // the game being played right now
 let initial = null;    // how the level looked at the start (used by Restart)
@@ -420,7 +40,7 @@ let moves = 0;
 let wins = 0;
 let pulling = false;   // true while the yarn-pulling loop is running
 let pullToken = 0;     // changes to stop an old pulling loop
-const PULL_DELAY = 110; // milliseconds between yarn pieces (smaller = faster)let gameOver = false;
+const PULL_DELAY = 110; // milliseconds between yarn pieces (smaller = faster)
 let gameOver = false;
 let levelId = 0;       // changes whenever a level starts
 let hintIndex = -1;    // which pile spool is highlighted by Hint
@@ -567,8 +187,19 @@ function makeRng(seed) {
   };
 }
 
-function levelSeed(level, attempt) {
-  return (level + 1) * 100003 + attempt * 7919;
+// Turns a text into a number (the same text always gives the same number)
+function hashText(text) {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+// The seed for one layout. "key" describes the level, "attempt" is the try number.
+function levelSeed(key, attempt) {
+  return (hashText(key) + attempt * 7919) >>> 0;
 }
 
 // "rand" is optional. Without it, the shuffle is truly random.
@@ -660,25 +291,25 @@ function solve(start, limit, maxMs) {
 
 // A short text that describes the level being built
 function layoutKey() {
-  return pictures[pictureIndex].name + "|" + slotCount + "|" + capacity;
+  return currentPic.name + "|" + slotCount + "|" + capacity;
 }
 
 // Shuffles the spools again and again until the solver finds a way to win.
 // In a level, attempt number n always gives the same layout.
 function generateState() {
-  const pic = pictures[pictureIndex].rows;
+  const pic = currentPic.rows;
   const size = pic.length;
   const cells = pic.join("").split("").map(function (c) {
     return c === "." ? null : c;
   });
   const spools = makeSpools(cells);
+  const key = layoutKey();
 
   // A level that was solved before: rebuild the same layout
   if (currentLevel >= 0) {
-    const saved = progress.seeds[currentLevel];
-        if (saved !== undefined && saved !== null &&
-        progress.keys && progress.keys[currentLevel] === layoutKey()) {
-      const rand = makeRng(levelSeed(currentLevel, saved));
+    const saved = progress.layouts[key];
+    if (saved !== undefined && saved !== null) {
+      const rand = makeRng(levelSeed(key, saved));
       const s = buildState(size, cells, shuffle(spools.slice(), rand));
       return { state: s, proven: true, attempt: saved };
     }
@@ -690,7 +321,7 @@ function generateState() {
   let found = null;
   for (let k = 0; k < 400 && Date.now() - started < 2500; k++) {
     const attempt = retryBase + k;
-    const rand = currentLevel >= 0 ? makeRng(levelSeed(currentLevel, attempt)) : null;
+    const rand = currentLevel >= 0 ? makeRng(levelSeed(key, attempt)) : null;
     const s = buildState(size, cells, shuffle(spools.slice(), rand));
     best = s;
     if (solve(cloneState(s), 3000).result === "yes") {
@@ -701,6 +332,142 @@ function generateState() {
   }
   if (!ok) retryBase += 400; // next search starts further on
   return { state: best, proven: ok, attempt: found };
+}
+
+// ---------- Part 3b: test player, patterns and the level list ----------
+// A simple test player: it always picks a spool that can pull right now.
+// Returns true if it wins. Used to measure how hard a picture is.
+function botWins(s, rand) {
+  while (s.left > 0) {
+    if (freeSlotIndex(s) === -1) return false;
+    const found = firstOpenByColor(s);
+    const good = [];
+    const idle = [];
+    for (let i = 0; i < s.pile.length; i++) {
+      const sp = s.pile[i];
+      if (!sp || !isOpenSpool(s.pile, s.cols, s.rows, i)) continue;
+      if (found[sp.color] !== undefined) good.push(i);
+      else idle.push(i);
+    }
+    const pool = good.length > 0 ? good : idle;
+    if (pool.length === 0) return false;
+    selectSpool(s, pool[Math.floor(rand() * pool.length)]);
+    settle(s);
+  }
+  return true;
+}
+
+// Finds slot counts for a picture. "targets" are win rates of the test player,
+// highest first, for example [0.9, 0.7, 0.5] = easy, medium, hard.
+// For each target it returns the fewest slots that reach it.
+function testSlots(rows, targets) {
+  const size = rows.length;
+  const cells = rows.join("").split("");
+  const keepSlots = slotCount;
+  const keepCap = capacity;
+  capacity = 4;
+  const spools = makeSpools(cells);
+  const rand = makeRng(hashText(rows.join("")));
+  const games = 20;
+  const answer = targets.map(function () { return 12; });
+  let open = targets.length; // how many targets still have no answer
+
+  for (let k = 2; k <= 12 && open > 0; k++) {
+    slotCount = k;
+    let won = 0;
+    for (let g = 0; g < games; g++) {
+      const s = buildState(size, cells, shuffle(spools.slice(), rand));
+      if (botWins(s, rand)) won++;
+    }
+    for (let t = 0; t < targets.length; t++) {
+      if (answer[t] === 12 && k < 12 && won / games >= targets[t]) {
+        answer[t] = k;
+        open--;
+      }
+    }
+  }
+  slotCount = keepSlots;
+  capacity = keepCap;
+  return answer;
+}
+
+// Makes a symmetric pattern picture. The same number always gives the same pattern.
+function makePattern(number, size) {
+  const rand = makeRng(number * 9973 + size * 131);
+  const letters = shuffle(Object.keys(colors), rand);
+  const count = 3 + Math.floor(rand() * 3);   // 3 to 5 colours
+  const kind = Math.floor(rand() * 4);        // which kind of pattern
+  const band = 1 + Math.floor(rand() * 2);    // how thick the rings are
+  const half = Math.ceil(size / 2);
+
+  // Random numbers for the stripes and the blocks
+  const across = [];
+  const down = [];
+  const blocks = [];
+  for (let i = 0; i < half; i++) {
+    across.push(Math.floor(rand() * count));
+    down.push(Math.floor(rand() * count));
+    const line = [];
+    for (let j = 0; j < half; j++) line.push(Math.floor(rand() * count));
+    blocks.push(line);
+  }
+
+  const rows = [];
+  for (let r = 0; r < size; r++) {
+    let line = "";
+    for (let c = 0; c < size; c++) {
+      // Distance from the nearest edge, so left/right and top/bottom mirror
+      const x = Math.min(c, size - 1 - c);
+      const y = Math.min(r, size - 1 - r);
+      let v;
+      if (kind === 0) v = Math.floor((x + y) / band);               // diamonds
+      else if (kind === 1) v = Math.floor(Math.min(x, y) / band);   // square rings
+      else if (kind === 2) v = across[x] + down[y];                 // checks
+      else v = blocks[Math.floor(y / 2)][Math.floor(x / 2)];        // quilt blocks
+      line += letters[v % count];
+    }
+    rows.push(line);
+  }
+  return { name: "Pattern " + number, rows: rows };
+}
+
+// Builds the campaign from the pictures, smallest pictures first.
+// Each picture gives one level per slot count in its "slots" list:
+// first all pictures with their easy number, then medium, then hard.
+// Every 5th level is a pattern level.
+function buildLevels() {
+  const sizes = [];
+  pictures.forEach(function (p) {
+    if (!p.slots) p.slots = testSlots(p.rows, [0.9, 0.7, 0.5]); // a new picture: measure it
+    // Keep each slot count once, biggest (easiest) first
+    p.slots = p.slots.filter(function (n, i) { return p.slots.indexOf(n) === i; })
+      .sort(function (a, b) { return b - a; });
+    if (sizes.indexOf(p.rows.length) === -1) sizes.push(p.rows.length);
+  });
+  sizes.sort(function (a, b) { return a - b; });
+
+  const list = [];
+  sizes.forEach(function (size) {
+    const group = pictures.filter(function (p) { return p.rows.length === size; });
+    for (let round = 0; round < 3; round++) {
+      group.forEach(function (p) {
+        if (round >= p.slots.length) return;
+        if ((list.length + 1) % 5 === 0) list.push({ pattern: true, size: size });
+        list.push({ pic: p.name, slots: p.slots[round], cap: 4 });
+      });
+    }
+  });
+  return list;
+}
+
+// The name under which a level's stars are saved
+function starKey(i) {
+  const lv = levels[i];
+  return lv.pattern ? "Pattern " + (i + 1) : lv.pic + "|" + lv.slots + "|" + lv.cap;
+}
+
+function starsOf(i) {
+  return progress.done[starKey(i)] || 0;
 }
 
 // ---------- Part 4a: sound ----------
@@ -922,9 +689,8 @@ function loadGame() {
     if (data.sound !== undefined) soundToggle.checked = data.sound;
     wins = data.wins || 0;
     if (data.progress) {
-      progress.stars = data.progress.stars || [];
-      progress.seeds = data.progress.seeds || [];
-      progress.keys = data.progress.keys || [];
+      progress.done = data.progress.done || {};
+      progress.layouts = data.progress.layouts || {};
     }
   } catch (e) {}
 }
@@ -1013,8 +779,8 @@ function win() {
 
   const used = undosUsed + hintsUsed;
   const stars = used === 0 ? 3 : (used <= 3 ? 2 : 1);
-  if (currentLevel >= 0 && stars > (progress.stars[currentLevel] || 0)) {
-    progress.stars[currentLevel] = stars;
+  if (currentLevel >= 0 && stars > starsOf(currentLevel)) {
+    progress.done[starKey(currentLevel)] = stars;
   }
 
   saveGame();
@@ -1095,13 +861,15 @@ function startPlay() {
   history = [];
   moves = 0;
   pulling = false;
-  pullToken++;gameOver = false;
+  pullToken++;
+  gameOver = false;
   hintIndex = -1;
   winEl.classList.add("hidden");
   undosUsed = 0;
   hintsUsed = 0;
   levelInfoEl.textContent = currentLevel >= 0
-    ? "Level " + (currentLevel + 1) + " of " + levels.length
+    ? "Level " + (currentLevel + 1) + " of " + levels.length +
+      (levels[currentLevel].pattern ? " · Pattern" : "")
     : "Free play (no stars)";
   statusEl.textContent = "";
   noteEl.textContent = proven
@@ -1118,15 +886,23 @@ function startPlay() {
 function newLayout() {
   slotCount = Number(slotsSelect.value);
   capacity = Number(capSelect.value);
-  pictureIndex = Number(pictureSelect.value);
+  if (currentLevel < 0) currentPic = pictures[Number(pictureSelect.value)];
 
-  const made = generateState();
+  let made = generateState();
+  // A pattern level that cannot be solved gets one more slot and tries again
+  let extra = 0;
+  while (!made.proven && currentLevel >= 0 && levels[currentLevel].pattern &&
+         slotCount < 12 && extra < 2) {
+    extra++;
+    slotCount++;
+    slotsSelect.value = String(slotCount);
+    retryBase = 0;
+    made = generateState();
+  }
   initial = made.state;
   proven = made.proven;
   if (currentLevel >= 0 && made.proven && made.attempt !== null) {
-    progress.seeds[currentLevel] = made.attempt;
-        if (!progress.keys) progress.keys = [];
-    progress.keys[currentLevel] = layoutKey();
+    progress.layouts[layoutKey()] = made.attempt;
   }
   saveGame();
   startPlay();
@@ -1157,19 +933,27 @@ function startLevelNumber(i) {
   currentLevel = i;
   retryBase = 0;
   const lv = levels[i];
-    const picNo = typeof lv.pic === "string"
-    ? pictures.findIndex(function (p) { return p.name === lv.pic; })
-    : lv.pic;
-  pictureSelect.value = String(picNo);
-  slotsSelect.value = String(lv.slots);
-  capSelect.value = String(lv.cap);
+  if (lv.pattern) {
+    // A pattern level: make the pattern, then measure how many slots it needs
+    currentPic = makePattern(i + 1, lv.size);
+    if (!lv.slots) lv.slots = testSlots(currentPic.rows, [0.6])[0];
+    slotsSelect.value = String(lv.slots);
+    capSelect.value = "4";
+  } else {
+    const picNo = pictures.findIndex(function (p) { return p.name === lv.pic; });
+    pictureSelect.value = String(picNo);
+    currentPic = pictures[picNo];
+    slotsSelect.value = String(lv.slots);
+    capSelect.value = String(lv.cap);
+  }
   closeLevels();
   newLayout();
 }
 
 // ---------- Level list ----------
+// A level is open if it is the first one, already won, or the one before it is won
 function isUnlocked(i) {
-  return i === 0 || (progress.stars[i - 1] || 0) > 0;
+  return i === 0 || starsOf(i) > 0 || starsOf(i - 1) > 0;
 }
 
 function openLevels() {
@@ -1177,7 +961,7 @@ function openLevels() {
   let totalStars = 0;
 
   levels.forEach(function (lv, i) {
-    const stars = progress.stars[i] || 0;
+    const stars = starsOf(i);
     totalStars += stars;
     const unlocked = isUnlocked(i);
 
@@ -1185,6 +969,7 @@ function openLevels() {
     b.className = "lvl";
     if (!unlocked) b.classList.add("locked");
     if (i === currentLevel) b.classList.add("current");
+    if (lv.pattern) b.classList.add("pattern");
     b.textContent = unlocked ? String(i + 1) : "🔒";
 
     const small = document.createElement("small");
@@ -1207,7 +992,7 @@ function closeLevels() {
 
 function resetProgress() {
   if (!confirm("Reset all level progress?")) return;
-  progress = { stars: [], seeds: [] };
+  progress = { done: {}, layouts: {} };
   saveGame();
   openLevels();
 }
@@ -1248,7 +1033,7 @@ capSelect.addEventListener("change", freePlay);
 // The first level you haven't won yet
 function firstUnfinishedLevel() {
   for (let i = 0; i < levels.length; i++) {
-    if (!(progress.stars[i] > 0)) return i;
+    if (!(starsOf(i) > 0)) return i;
   }
   return levels.length - 1;
 }
@@ -1267,6 +1052,7 @@ document.getElementById("nextPic").addEventListener("click", closeSettings);
 // Fit the spool pile again if the screen changes (rotating, browser bars)
 window.addEventListener("resize", fitPile);
 
+levels = buildLevels();
 loadGame();
 updateStats();
 startLevelNumber(firstUnfinishedLevel());
