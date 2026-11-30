@@ -16,7 +16,12 @@ const colors = {
   G: "#52b788", // green
   O: "#f77f00", // orange
   V: "#9d4edd", // purple
-  W: "#f1faee"  // white
+  W: "#f1faee", // white
+  N: "#7b4a2d", // brown
+  T: "#dba76b", // tan (biscuit)
+  C: "#a8dcf5", // light blue
+  D: "#1f6f43", // dark green
+  S: "#9aa0a6"  // grey
 };
 
 // ---------- Settings and game variables ----------
@@ -290,8 +295,10 @@ function solve(start, limit, maxMs) {
 }
 
 // A short text that describes the level being built
+// (the number at the end changes if the picture's letters are changed)
 function layoutKey() {
-  return currentPic.name + "|" + slotCount + "|" + capacity;
+  return currentPic.name + "|" + slotCount + "|" + capacity + "|" +
+    hashText(currentPic.rows.join(""));
 }
 
 // Shuffles the spools again and again until the solver finds a way to win.
@@ -360,12 +367,12 @@ function botWins(s, rand) {
 // Finds slot counts for a picture. "targets" are win rates of the test player,
 // highest first, for example [0.9, 0.7, 0.5] = easy, medium, hard.
 // For each target it returns the fewest slots that reach it.
-function testSlots(rows, targets) {
+function testSlots(rows, targets, cap) {
   const size = rows.length;
   const cells = rows.join("").split("");
   const keepSlots = slotCount;
   const keepCap = capacity;
-  capacity = 4;
+  capacity = cap || 4;
   const spools = makeSpools(cells);
   const rand = makeRng(hashText(rows.join("")));
   const games = 20;
@@ -394,7 +401,7 @@ function testSlots(rows, targets) {
 // Makes a symmetric pattern picture. The same number always gives the same pattern.
 function makePattern(number, size) {
   const rand = makeRng(number * 9973 + size * 131);
-  const letters = shuffle(Object.keys(colors), rand);
+  const letters = shuffle("RPYBGOVW".split(""), rand); // patterns use the 8 basic colours
   const count = 3 + Math.floor(rand() * 3);   // 3 to 5 colours
   const kind = Math.floor(rand() * 4);        // which kind of pattern
   const band = 1 + Math.floor(rand() * 2);    // how thick the rings are
@@ -432,13 +439,15 @@ function makePattern(number, size) {
 }
 
 // Builds the campaign from the pictures, smallest pictures first.
-// Each picture gives one level per slot count in its "slots" list:
+// Each picture gives one level per slot count in its "slots" list
+// ("cap" is its yarn per spool, 4 if not given):
 // first all pictures with their easy number, then medium, then hard.
 // Every 5th level is a pattern level.
 function buildLevels() {
   const sizes = [];
   pictures.forEach(function (p) {
-    if (!p.slots) p.slots = testSlots(p.rows, [0.9, 0.7, 0.5]); // a new picture: measure it
+    if (!p.cap) p.cap = 4; // yarn per spool for this picture
+    if (!p.slots) p.slots = testSlots(p.rows, [0.9, 0.7, 0.5], p.cap); // a new picture: measure it
     // Keep each slot count once, biggest (easiest) first
     p.slots = p.slots.filter(function (n, i) { return p.slots.indexOf(n) === i; })
       .sort(function (a, b) { return b - a; });
@@ -453,7 +462,7 @@ function buildLevels() {
       group.forEach(function (p) {
         if (round >= p.slots.length) return;
         if ((list.length + 1) % 5 === 0) list.push({ pattern: true, size: size });
-        list.push({ pic: p.name, slots: p.slots[round], cap: 4 });
+        list.push({ pic: p.name, slots: p.slots[round], cap: p.cap });
       });
     }
   });
@@ -564,7 +573,8 @@ function visibleRows() {
   return Math.min(state.rows, MAX_VISIBLE_ROWS);
 }
 
-function renderPile() {
+// "slideCol" is optional: the column that just lost its top spool slides up
+function renderPile(slideCol) {
   pileEl.innerHTML = "";
   // For each column: the spools still left, from top to bottom
   const columns = [];
@@ -581,6 +591,7 @@ function renderPile() {
       const i = columns[c][r];
       const cell = document.createElement("div");
       cell.className = "cell";
+      if (c === slideCol) cell.classList.add("slide");
       if (i !== undefined) {
         const sp = state.pile[i];
         const el = makeSpoolEl(sp.color, sp.size);
@@ -636,29 +647,49 @@ function shake(el) {
   el.classList.add("shake");
 }
 
-// A small yarn dot flies from the picture to the slot
+// A thread line appears between the pixel and the slot,
+// and a small yarn dot flies along it
 function flyYarn(e, from) {
   const slotEl = slotsEl.children[e.slot];
   if (!slotEl) return;
   const to = slotEl.getBoundingClientRect();
 
+  // Start (middle of the pixel) and end (middle of the slot)
+  const x1 = from.left + from.width / 2;
+  const y1 = from.top + from.height / 2;
+  const x2 = to.left + to.width / 2;
+  const y2 = to.top + to.height / 2;
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+
+  // The thread: a thin bar, turned so it points from the pixel to the slot
+  const line = document.createElement("div");
+  line.className = "thread";
+  line.style.backgroundColor = colors[e.color];
+  line.style.left = x1 + "px";
+  line.style.top = (y1 - 1.5) + "px";
+  line.style.width = Math.sqrt(dx * dx + dy * dy) + "px";
+  line.style.transform = "rotate(" + Math.atan2(dy, dx) + "rad)";
+  document.body.appendChild(line);
+
   const dot = document.createElement("div");
   dot.className = "fly";
   dot.style.backgroundColor = colors[e.color];
-  dot.style.left = (from.left + from.width / 2 - 7) + "px";
-  dot.style.top = (from.top + from.height / 2 - 7) + "px";
+  dot.style.left = (x1 - 7) + "px";
+  dot.style.top = (y1 - 7) + "px";
   document.body.appendChild(dot);
 
-  const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
-  const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
-
-  // Two frames, so the dot is drawn at the start before it moves
+  // Two frames, so both are drawn at the start before they change
   requestAnimationFrame(function () {
     requestAnimationFrame(function () {
       dot.style.transform = "translate(" + dx + "px," + dy + "px) scale(0.6)";
+      line.classList.add("fade");
     });
   });
-  setTimeout(function () { dot.remove(); }, 450);
+  setTimeout(function () {
+    dot.remove();
+    line.remove();
+  }, 450);
 }
 
 // ---------- Part 4c: saving ----------
@@ -726,7 +757,7 @@ function tapSpool(i) {
   selectSpool(state, i);
   soundPlace();
   renderSlots();
-  renderPile();
+  renderPile(i % state.cols);
   updateInfo();
   startPulling();
 }
@@ -895,7 +926,7 @@ function newLayout() {
          slotCount < 12 && extra < 2) {
     extra++;
     slotCount++;
-    slotsSelect.value = String(slotCount);
+    setSelect(slotsSelect, slotCount);
     retryBase = 0;
     made = generateState();
   }
@@ -929,6 +960,18 @@ function shuffleButton() {
   newLayout();
 }
 
+// Chooses a value in a drop-down list. If the list does not have it yet, it is added.
+function setSelect(select, value) {
+  const text = String(value);
+  const has = Array.prototype.some.call(select.options, function (o) { return o.value === text; });
+  if (!has) {
+    const opt = document.createElement("option");
+    opt.textContent = text;
+    select.appendChild(opt);
+  }
+  select.value = text;
+}
+
 function startLevelNumber(i) {
   currentLevel = i;
   retryBase = 0;
@@ -937,14 +980,14 @@ function startLevelNumber(i) {
     // A pattern level: make the pattern, then measure how many slots it needs
     currentPic = makePattern(i + 1, lv.size);
     if (!lv.slots) lv.slots = testSlots(currentPic.rows, [0.6])[0];
-    slotsSelect.value = String(lv.slots);
-    capSelect.value = "4";
+    setSelect(slotsSelect, lv.slots);
+    setSelect(capSelect, 4);
   } else {
     const picNo = pictures.findIndex(function (p) { return p.name === lv.pic; });
     pictureSelect.value = String(picNo);
     currentPic = pictures[picNo];
-    slotsSelect.value = String(lv.slots);
-    capSelect.value = String(lv.cap);
+    setSelect(slotsSelect, lv.slots);
+    setSelect(capSelect, lv.cap);
   }
   closeLevels();
   newLayout();
