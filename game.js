@@ -232,6 +232,27 @@ pictures.push({ name: "Tiger (12 x 12)", rows: ["BOOBBBBBBOOB","BOOOOOOOOOOB","O
 pictures.push({ name: "Dog (12 x 12)", rows: ["BBBWWWWWWBBB","OOWWWWWWWWOO","OOWWWWWWWWOO","OOWVWWWWVWOO","OOWWWWWWWWOO","OOWWWWWWWWOO","BOWWWVVWWWOB","BBWWWWWWWWBB","BBWWWRRWWWBB","BBBWWRRWWBBB","BBBBWWWWBBBB","BBBBBBBBBBBB"] });
 pictures.push({ name: "Chicken (12 x 12)", rows: ["BBBBBRRBBBBB","BBBBRRRRBBBB","BBBWWWWWWBBB","BBWWWWWWWWBB","BBWVWWWWVWBB","BBWWWYYWWWBB","BWWWWRRWWWWB","WWWWWWWWWWWW","WWWWWWWWWWWW","BWWWWWWWWWWB","BBWWWWWWWWBB","BBBOOBBOOBBB"] });
 pictures.push({ name: "Radish (12 x 12)", rows: ["BBGBBGGBBGBB","BBBGBGGBGBBB","BBBBGGGGBBBB","BBBPPPPPPBBB","BBPPPPPPPPBB","BPPPPPPPPPPB","BPPPPPPPPPPB","BBWWWWWWWWBB","BBBWWWWWWBBB","BBBBWWWWBBBB","BBBBBWWBBBBB","BBBBBBBBBBBB"] });
+// 13 x 13 pictures
+pictures.push({ name: "Kiwi (13 x 13)", rows: ["BBBBOOOOOBBBB","BBOOGGGGGOOBB","BOGGGGGGGGGOB","BOGGGGVGGGGOB","OGGVGWWWGVGGO","OGGGWWWWWGGGO","OGVGWWWWWGVGO","OGGGWWWWWGGGO","OGGVGWWWGVGGO","BOGGGGVGGGGOB","BOGGGGGGGGGOB","BBOOGGGGGOOBB","BBBBOOOOOBBBB"] });
+pictures.push({ name: "Onion (13 x 13)", rows: ["BBBBBGBGBBBBB","BBBBBGGGBBBBB","BBBBBVVVBBBBB","BBBBVVPVVBBBB","BBBVVPVPVVBBB","BBVVPVVVPVVBB","BVVPVVPVVPVVB","BVVPVVPVVPVVB","BVVPVVPVVPVVB","BVVPVVVVVPVVB","BBVVPVVVPVVBB","BBBVVVVVVVBBB","BBBBYBYBYBBBB"] });
+pictures.push({ name: "Giraffe (13 x 13)", rows: ["BBBOBBBBBOBBB","BBBOBBBBBOBBB","BBBYYYYYYYBBB","OOBYYYYYYYBOO","BOYYOYYYOYYOB","BBYVYYYYYVYBB","BBYYYYOYYYYBB","BBYOYYYYYOYBB","BBBYYYYYYYBBB","BBBOOOOOOOBBB","BBBOVOOOVOBBB","BBBOOOOOOOBBB","BBBBOOOOOBBBB"] });
+pictures.push({ name: "Sheep (13 x 13)", rows: ["BBWWBWWWBWWBB","BWWWWWWWWWWWB","WWWWWWWWWWWWW","WWWPPPPPPPWWW","PPWPPPPPPPWPP","BWWPVPPPVPWWB","WWWPPPPPPPWWW","WWWPPPVPPPWWW","BWWWPPPPPWWWB","BWWWWWWWWWWWB","BBWWWWWWWWWBB","BBBVVBBBVVBBB","BBBVVBBBVVBBB"] });
+pictures.push({ name: "Jellyfish (13 x 13)", rows: ["BBBBPPPPPBBBB","BBPPPPPPPPPBB","BPPWPPPPPWPPB","BPWPPPPPPPWPB","PPPPPPPPPPPPP","PPPVPPPPPVPPP","PPPPPPPPPPPPP","PPPPPPPPPPPPP","BVBPBVPVBPBVB","BVBPBVPVBPBVB","BVBPBVPVBPBVB","BBBPBVBVBPBBB","BBBBBVBVBBBBB"] });
+pictures.push({ name: "Peach (13 x 13)", rows: ["BBBBGGBGGBBBB","BBBBBBOBBBBBB","BBBPPPPPPPBBB","BBPPPPPPPPPBB","BPPPPPOPPPPPB","BPPRPPOPPRPPB","PPRRPPOPPRRPP","PPRRPPOPPRRPP","PPPRPPPPPRPPP","BPPPPPPPPPPPB","BPPPPPPPPPPPB","BBPPPPPPPPPBB","BBBBPPPPPBBBB"] });
+// 14 x 14 pictures
+pictures.push({ name: "Zebra (14 x 14)", rows: ["BWWBBBVVBBBWWB","BWPWBVVVVBWPWB","BBWWWVVVVWWWBB","BBWVWWWWWWVWBB","BBWWVWWWWVWWBB","BBWWWWWWWWWWBB","BBWVVWWWWVVWBB","BBWWWWWWWWWWBB","BBBWVWWWWVWBBB","BBBWWWWWWWWBBB","BBBPPPPPPPPBBB","BBBPVPPPPVPBBB","BBBPPPPPPPPBBB","BBBBPPPPPPBBBB"] });
+pictures.push({ name: "Hippo (14 x 14)", rows: ["BVVBBBBBBBBVVB","BVVVVVVVVVVVVB","BBVVVVVVVVVVBB","BVVVVVVVVVVVVB","BVVWVVVVVVWVVB","BVVVVVVVVVVVVB","VVVVVVVVVVVVVV","VVVPPPPPPPPVVV","VVPPPPPPPPPPVV","VVPPVPPPPVPPVV","VVPPPPPPPPPPVV","BVVPPPPPPPPVVB","BVVPWWPPWWPVVB","BBVVVVVVVVVVBB"] });
+pictures.push({ name: "Beet (14 x 14)", rows: ["BBGGBBGGBBGGBB","BBBGGBGGBGGBBB","BBBBGGGGGGBBBB","BBBBBGGGGBBBBB","BBBVVVVVVVVBBB","BBVVVVVVVVVVBB","BVVPVVVVVVPVVB","BVPVVVVVVVVPVB","BVVVVVVVVVVVVB","BVVVVVVVVVVVVB","BBVVVVVVVVVVBB","BBBVVVVVVVVBBB","BBBBBVVVVBBBBB","BBBBBBVVBBBBBB"] });
+pictures.push({ name: "Lemon (14 x 14)", rows: ["BBBBBGGGGBBBBB","BBBBBBGGBBBBBB","BBBBYYYYYYBBBB","BBYYYYYYYYYYBB","BYYWYYYYYYWYYB","BYWYYYYYYYYWYB","YYYYYYYYYYYYYY","YYYYYYYYYYYYYY","BYYYYYYYYYYYYB","BYYYYYYYYYYYYB","BBYYYYYYYYYYBB","BBBBYYYYYYBBBB","BBBBBBYYBBBBBB","BBBBBBBBBBBBBB"] });
+pictures.push({ name: "Mouse (14 x 14)", rows: ["BWWWBBBBBBWWWB","WWPWWBBBBWWPWW","WPPPWBBBBWPPPW","WWPWWWWWWWWPWW","BWWWWWWWWWWWWB","BBWWWWWWWWWWBB","BBWWVWWWWVWWBB","BBWWWWWWWWWWBB","BBWWWWWWWWWWBB","BBBWWWPPWWWBBB","BBBWWWWWWWWBBB","BBBBWWRRWWBBBB","BBBBBWWWWBBBBB","BBBBBBBBBBBBBB"] });
+pictures.push({ name: "Deer (14 x 14)", rows: ["BYBYBBBBBBYBYB","BYYYBBBBBBYYYB","BBBYBBBBBBYBBB","BBBYOOOOOOYBBB","OOBOOOOOOOOBOO","BOOOOOOOOOOOOB","BBOOOOOOOOOOBB","BBOOVOOOOVOOBB","BBOOOOOOOOOOBB","BBBOOWWWWOOBBB","BBBOWWWWWWOBBB","BBBOWWVVWWOBBB","BBBBWWWWWWBBBB","BBBBBWWWWBBBBB"] });
+// 15 x 15 pictures
+pictures.push({ name: "Elephant (15 x 15)", rows: ["BBBBBPPPPPBBBBB","BPPPPPPPPPPPPPB","PPRRPPPPPPPRRPP","PRRRPPPPPPPRRRP","PRRRPVPPPVPRRRP","PRRRPPPPPPPRRRP","PPRRPPPPPPPRRPP","BPPPPPPPPPPPPPB","BBBBWPPPPPWBBBB","BBBBWPPPPPWBBBB","BBBBWBPPPBWBBBB","BBBBBBPPPBBBBBB","BBBBBBPPPBBBBBB","BBBBBBPPPBBBBBB","BBBBBBBPBBBBBBB"] });
+pictures.push({ name: "Raccoon (15 x 15)", rows: ["BVVBBBBBBBBBVVB","VVVVBBBBBBBVVVV","VPVVWWWWWWWVVPV","BVVWWWWWWWWWVVB","BWWWWWWWWWWWWWB","BWVVVVWWWVVVVWB","WVVWVVWWWVVWVVW","WVVVVVWWWVVVVVW","WWWWWWWWWWWWWWW","BWWWWWWVWWWWWWB","BWWWWWVVVWWWWWB","BBWWWWWWWWWWWBB","BBBWWWWWWWWWBBB","BBBBWWWWWWWBBBB","BBBBBBWWWBBBBBB"] });
+pictures.push({ name: "Bat (15 x 15)", rows: ["BBBBBVBBBVBBBBB","BBBBBVVBVVBBBBB","BBBBBVVVVVBBBBB","VBBBVVYVYVVBBBV","VVBBVVVVVVVBBVV","VVVBVVVVVVVBVVV","VVVVVVWVWVVVVVV","VVVVVVVVVVVVVVV","VVVVVVVVVVVVVVV","VPVVVVVVVVVVVPV","VBVVBVVVVVBVVBV","BBVBBVVVVVBBVBB","BBBBBBVVVBBBBBB","BBBBBBVBVBBBBBB","BBBBBBBBBBBBBBB"] });
+pictures.push({ name: "Pomegranate (15 x 15)", rows: ["BBBBBRBRBRBBBBB","BBBBBRRRRRBBBBB","BBBBRRRRRRRBBBB","BBRRRRRRRRRRRBB","BRRRRRRRRRRRRRB","BRRRPPPPPPPRRRB","RRRPWPWPWPWPRRR","RRRPPWPWPWPPRRR","RRRPWPWPWPWPRRR","RRRRPPPPPPPRRRR","BRRRRRRRRRRRRRB","BRRRRRRRRRRRRRB","BBRRRRRRRRRRRBB","BBBRRRRRRRRRBBB","BBBBBBBBBBBBBBB"] });
+pictures.push({ name: "Papaya (15 x 15)", rows: ["BBBBBGGGGGBBBBB","BBBBGOOOOOGBBBB","BBBGOOOOOOOGBBB","BBBGOOOOOOOGBBB","BBGOOOVVVOOOGBB","BBGOOVVVVVOOGBB","BGOOVVVVVVVOOGB","BGOOVVVVVVVOOGB","BGOOVVVVVVVOOGB","BGOOOVVVVVOOOGB","BGOOOOVVVOOOOGB","BGOOOOOOOOOOOGB","BBGOOOOOOOOOGBB","BBBGGOOOOOGGBBB","BBBBBGGGGGBBBBB"] });
+pictures.push({ name: "Cabbage (15 x 15)", rows: ["BBBBBGGGGGBBBBB","BBBGGGGWGGGGBBB","BBGGGGWGWGGGGBB","BGGGGWGWGWGGGGB","BGGGWGGWGGWGGGB","GGGWGGGWGGGWGGG","GGWGGGGWGGGGWGG","GGGGGGGWGGGGGGG","GGGWGGGWGGGWGGG","GGGGWGGWGGWGGGG","BGGGGGWWWGGGGGB","BGGGGGGWGGGGGGB","BBGGGGGGGGGGGBB","BBBGGGGGGGGGBBB","BBBBBGGGGGBBBBB"] });
 
 // ---------- Settings and game variables ----------
 let slotCount = 5;
@@ -284,7 +305,7 @@ const levels = [
   { pic: "Bear (9 x 9)", slots: 4, cap: 4 },
   { pic: "Fox (9 x 9)", slots: 4, cap: 4 },
   { pic: "Bee (9 x 9)", slots: 4, cap: 4 },
-    { pic: "Apple (10 x 10)", slots: 8, cap: 4 },   // 46-60: 10 x 10
+  { pic: "Apple (10 x 10)", slots: 8, cap: 4 },   // 46-60: 10 x 10
   { pic: "Strawberry (10 x 10)", slots: 7, cap: 4 },
   { pic: "Corn (10 x 10)", slots: 5, cap: 4 },
   { pic: "Pear (10 x 10)", slots: 4, cap: 4 },
@@ -329,6 +350,51 @@ const levels = [
   { pic: "Avocado (12 x 12)", slots: 4, cap: 4 },
   { pic: "Radish (12 x 12)", slots: 5, cap: 4 },
   { pic: "Chicken (12 x 12)", slots: 4, cap: 4 },
+    { pic: "Kiwi (13 x 13)", slots: 12, cap: 4 },   // 91-105: 13 x 13
+  { pic: "Onion (13 x 13)", slots: 10, cap: 4 },
+  { pic: "Giraffe (13 x 13)", slots: 7, cap: 4 },
+  { pic: "Jellyfish (13 x 13)", slots: 10, cap: 4 },
+  { pic: "Sheep (13 x 13)", slots: 12, cap: 4 },
+  { pic: "Peach (13 x 13)", slots: 6, cap: 4 },
+  { pic: "Onion (13 x 13)", slots: 6, cap: 4 },
+  { pic: "Sheep (13 x 13)", slots: 10, cap: 4 },
+  { pic: "Jellyfish (13 x 13)", slots: 8, cap: 4 },
+  { pic: "Peach (13 x 13)", slots: 5, cap: 4 },
+  { pic: "Kiwi (13 x 13)", slots: 4, cap: 4 },
+  { pic: "Giraffe (13 x 13)", slots: 4, cap: 4 },
+  { pic: "Sheep (13 x 13)", slots: 7, cap: 4 },
+  { pic: "Jellyfish (13 x 13)", slots: 6, cap: 4 },
+  { pic: "Onion (13 x 13)", slots: 4, cap: 4 },
+  { pic: "Lemon (14 x 14)", slots: 12, cap: 4 },  // 106-120: 14 x 14
+  { pic: "Beet (14 x 14)", slots: 12, cap: 4 },
+  { pic: "Mouse (14 x 14)", slots: 6, cap: 4 },
+  { pic: "Hippo (14 x 14)", slots: 12, cap: 4 },
+  { pic: "Lemon (14 x 14)", slots: 7, cap: 4 },
+  { pic: "Mouse (14 x 14)", slots: 4, cap: 4 },
+  { pic: "Deer (14 x 14)", slots: 8, cap: 4 },
+  { pic: "Hippo (14 x 14)", slots: 10, cap: 4 },
+  { pic: "Deer (14 x 14)", slots: 7, cap: 4 },
+  { pic: "Beet (14 x 14)", slots: 8, cap: 4 },
+  { pic: "Zebra (14 x 14)", slots: 12, cap: 4 },
+  { pic: "Hippo (14 x 14)", slots: 8, cap: 4 },
+  { pic: "Lemon (14 x 14)", slots: 5, cap: 4 },
+  { pic: "Deer (14 x 14)", slots: 5, cap: 4 },
+  { pic: "Zebra (14 x 14)", slots: 10, cap: 4 },
+  { pic: "Bat (15 x 15)", slots: 12, cap: 4 },    // 121-135: 15 x 15
+  { pic: "Papaya (15 x 15)", slots: 8, cap: 4 },
+  { pic: "Cabbage (15 x 15)", slots: 4, cap: 4 },
+  { pic: "Elephant (15 x 15)", slots: 12, cap: 4 },
+  { pic: "Pomegranate (15 x 15)", slots: 7, cap: 4 },
+  { pic: "Raccoon (15 x 15)", slots: 7, cap: 4 },
+  { pic: "Elephant (15 x 15)", slots: 10, cap: 4 },
+  { pic: "Pomegranate (15 x 15)", slots: 6, cap: 4 },
+  { pic: "Bat (15 x 15)", slots: 5, cap: 4 },
+  { pic: "Raccoon (15 x 15)", slots: 6, cap: 4 },
+  { pic: "Papaya (15 x 15)", slots: 4, cap: 4 },
+  { pic: "Pomegranate (15 x 15)", slots: 5, cap: 4 },
+  { pic: "Elephant (15 x 15)", slots: 8, cap: 4 },
+  { pic: "Bat (15 x 15)", slots: 4, cap: 4 },
+  { pic: "Raccoon (15 x 15)", slots: 5, cap: 4 },
   { pic: "Frog (16 x 16)", slots: 12, cap: 4 },   // 50-53: 16 x 16
   { pic: "Frog (16 x 16)", slots: 10, cap: 4 },
   { pic: "Frog (16 x 16)", slots: 8, cap: 4 },
