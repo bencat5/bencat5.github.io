@@ -191,6 +191,47 @@ pictures.push({ name: "Cat (6 x 6)", rows: ["OBBBBO","OOOOOO","OVOOVO","OOPPOO",
 pictures.push({ name: "Tree (6 x 6)", rows: ["BBGGBB","BGGGGB","GGRGGG","BGGGGB","BBOOBB","BBOOBB"] });
 pictures.push({ name: "Duck (6 x 6)", rows: ["BBYYBB","BYVYBB","BYYOOB","BYYYYB","YYYYYY","BYYYYB"] });
 pictures.push({ name: "Flower (6 x 6)", rows: ["BBPPBB","BPYYPB","BPYYPB","BBPPBB","BBGGBB","BGGGGB"] });
+// More 8 x 8 pictures
+pictures.push({ name: "Bunny", rows: ["BWWBBWWB","BWPBBPWB","BWPBBPWB","BWWWWWWB","WWVWWVWW","WWWPPWWW","BWWWWWWB","BBWWWWBB"] });
+pictures.push({ name: "Butterfly", rows: ["BVVBBVVB","VPVOOVPV","VVVOOVVV","BVVOOVVB","BPPOOPPB","PPPOOPPP","PYPOOPYP","BPPBBPPB"] });
+pictures.push({ name: "Ladybug", rows: ["GGGVVGGG","GGVVVVGG","GRRVVRRG","RVRRRRVR","RRRRRRRR","RRVRRVRR","GRRRRRRG","GGRRRRGG"] });
+pictures.push({ name: "Penguin", rows: ["BBVVVVBB","BVVVVVVB","BVWVVWVB","BVVOOVVB","VVWWWWVV","VVWWWWVV","BVWWWWVB","BOOBBOOB"] });
+// 9 x 9 animals
+pictures.push({ name: "Owl (9 x 9)", rows: ["BOBBBBBOB","BOOOOOOOB","OWWWOWWWO","OWVWOWVWO","OWWWYWWWO","OOOOYOOOO","BOOWWWOOB","BOOWWWOOB","BBYYBYYBB"] });
+pictures.push({ name: "Bear (9 x 9)", rows: ["BOOBBBOOB","OPOOOOOPO","OOOOOOOOO","OOVOOOVOO","OOOOOOOOO","OOOWWWOOO","OOWWVWWOO","BOOWWWOOB","BBOOOOOBB"] });
+pictures.push({ name: "Fox (9 x 9)", rows: ["OBBBBBBBO","OOBBBBBOO","OOOOOOOOO","OOOOOOOOO","OOVOOOVOO","WWOOOOOWW","WWWOOOWWW","BWWWVWWWB","BBBWWWBBB"] });
+pictures.push({ name: "Crab (9 x 9)", rows: ["RYRYYYRYR","RRRYYYRRR","YRYVYVYRY","YRYRYRYRY","YRRRRRRRY","RRRRRRRRR","RRRRRRRRR","YRRRRRRRY","RYRYYYRYR"] });
+pictures.push({ name: "Turtle (9 x 9)", rows: ["BBBYYYBBB","BBBVYVBBB","YYGGGGGYY","BGGOGOGGB","BGOGGGOGB","BGGOGOGGB","YYGGGGGYY","BBBGGGBBB","BBBBYBBBB"] });
+pictures.push({ name: "Bee (9 x 9)", rows: ["BBWWBWWBB","BWWWBWWWB","BWWVYVWWB","BYYYYYYYB","BVVVVVVVB","BYYYYYYYB","BVVVVVVVB","BBYYYYYBB","BBBBVBBBB"] });
+pictures.push({ name: "Octopus (9 x 9)", rows: ["BBPPPPPBB","BPPPPPPPB","PPPPPPPPP","PPVPPPVPP","PPPPPPPPP","PPPRRRPPP","PPPPPPPPP","PBPBPBPBP","PBPBPBPBP"] });
+pictures.push({ name: "Chick (9 x 9)", rows: ["BBBYYYBBB","BBYYYYYBB","BYYVYVYYB","BYYYOYYYB","YYYYYYYYY","YYYYYYYYY","BYYYYYYYB","BBYYYYYBB","BBOOBOOBB"] });
+// 10 x 10 pictures
+pictures.push({ name: "Strawberry (10 x 10)", rows: ["BBBGGGGBBB","BGGGGGGGGB","BRRGGGGRRB","RRRRRRRRRR","RRYRRRRYRR","RRRRRRRRRR","BRRYRRYRRB","BRRRRRRRRB","BBRRRRRRBB","BBBBRRBBBB"] });
+pictures.push({ name: "Carrot (10 x 10)", rows: ["BBGBGGBGBB","BBBGGGGBBB","BBBGGGGBBB","BBOOOOOOBB","BBYOOOOYBB","BBBOOOOBBB","BBBYOOYBBB","BBBOOOOBBB","BBBBOOBBBB","BBBBOOBBBB"] });
+pictures.push({ name: "Pear (10 x 10)", rows: ["BBGGOOGGBB","BBBYYYYBBB","BBBYYYYBBB","BBYYYYYYBB","BYYYYYYYYB","BYYYYYYYYB","YYYYYYYYYY","YYYYYYYYYY","BYYYYYYYYB","BBYYYYYYBB"] });
+pictures.push({ name: "Watermelon (10 x 10)", rows: ["BBBBBBBBBB","BBBBBBBBBB","RRRRRRRRRR","RRVRRRRVRR","RRRRVVRRRR","WRRRRRRRRW","GWRVRRVRWG","BGWRRRRWGB","BBGWWWWGBB","BBBGGGGBBB"] });
+pictures.push({ name: "Corn (10 x 10)", rows: ["BBBBYYBBBB","BBBYYYYBBB","BBBYOOYBBB","BBBYYYYBBB","BGBYYYYBGB","BGGYOOYGGB","BGGYYYYGGB","BBGGYYGGBB","BBGGGGGGBB","BBBGGGGBBB"] });
+pictures.push({ name: "Panda (10 x 10)", rows: ["BVVBBBBVVB","VVVWWWWVVV","BVWWWWWWVB","BWWWWWWWWB","WVVWWWWVVW","WWVWWWWVWW","WWWWVVWWWW","WWWWWWWWWW","BWWWWWWWWB","BBWWWWWWBB"] });
+pictures.push({ name: "Lion (10 x 10)", rows: ["BBOOOOOOBB","BOOOOOOOOB","OOOYYYYOOO","OOYYYYYYOO","OOYVYYVYOO","OOYYYYYYOO","OOYYVVYYOO","OOOYWWYOOO","BOOOOOOOOB","BBOOOOOOBB"] });
+pictures.push({ name: "Cherry (10 x 10)", rows: ["BBBBGGBBBB","BBBGBBGBBB","BBGBBBBGBB","BBGBBBBGBB","BRRRBBRRRB","RRRRRRRRRR","RWRRRRRRWR","RRRRRRRRRR","BRRRBBRRRB","BBBBBBBBBB"] });
+// 11 x 11 pictures
+pictures.push({ name: "Pineapple (11 x 11)", rows: ["BBBGBGBGBBB","BBBBGGGBBBB","BBBGGGGGBBB","BBBYYYYYBBB","BBYOYOYOYBB","BBYYOYOYYBB","BBYOYOYOYBB","BBYYOYOYYBB","BBYOYOYOYBB","BBYYOYOYYBB","BBBYYYYYBBB"] });
+pictures.push({ name: "Tomato (11 x 11)", rows: ["BBBBBGBBBBB","BBBGGGGGBBB","BBRRGGGRRBB","BRRRRGRRRRB","RRRRRRRRRRR","RWRRRRRRRWR","RRRRRRRRRRR","RRRRRRRRRRR","BRRRRRRRRRB","BBRRRRRRRBB","BBBBBBBBBBB"] });
+pictures.push({ name: "Eggplant (11 x 11)", rows: ["BBBBBGBBBBB","BBBBGGGBBBB","BBBGGGGGBBB","BBBVGVGVBBB","BBBVVVVVBBB","BBVVVVVVVBB","BBVVVVVVVBB","BVPVVVVVPVB","BVVVVVVVVVB","BVVVVVVVVVB","BBVVVVVVVBB"] });
+pictures.push({ name: "Broccoli (11 x 11)", rows: ["BBBGGGGGBBB","BBGGGGGGGBB","BGGYGGGYGGB","GGGGGGGGGGG","GYGGGYGGGYG","GGGGGGGGGGG","BGGGGGGGGGB","BBBGWWWGBBB","BBBBWWWBBBB","BBBBWWWBBBB","BBBBWWWBBBB"] });
+pictures.push({ name: "Orange (11 x 11)", rows: ["BBBBBGBBBBB","BBBBGGGBBBB","BBBOOOOOBBB","BBOOOOOOOBB","BOOOOOOOOOB","BOWOOOOOWOB","BOOOOOOOOOB","BOOOOOOOOOB","BBOOOOOOOBB","BBBOOOOOBBB","BBBBBBBBBBB"] });
+pictures.push({ name: "Monkey (11 x 11)", rows: ["BBBOOOOOBBB","BBOOOOOOOBB","BOOOOOOOOOB","OOOYYOYYOOO","OYOYVYVYOYO","OOOYYYYYOOO","BOYYYVYYYOB","BOYYYYYYYOB","BOYRRRRRYOB","BBOYYYYYOBB","BBBOOOOOBBB"] });
+pictures.push({ name: "Cow (11 x 11)", rows: ["BVBBBBBBBVB","BVVWWWWWVVB","BBWWWWWWWBB","BWWWWWWWWWB","BWVWWWWWVWB","BWWWWWWWWWB","BPPPPPPPPPB","BPVPPPPPVPB","BPPPPPPPPPB","BBPPPPPPPBB","BBBBBBBBBBB"] });
+pictures.push({ name: "Grapes (11 x 11)", rows: ["BBBBBGBBBBB","BBBGGGGGBBB","BVVVVVVVVVB","VPVVPVPVVPV","VVVVVVVVVVV","BVVPVVVPVVB","BVVVVVVVVVB","BBVVVPVVVBB","BBBVVVVVBBB","BBBBVVVBBBB","BBBBBVBBBBB"] });
+// 12 x 12 pictures
+pictures.push({ name: "Pumpkin (12 x 12)", rows: ["BBBBBGGBBBBB","BBBBBGGBBBBB","BBOOOOOOOOBB","BOOOOOOOOOOB","OOOOOOOOOOOO","OOYYOOOOYYOO","OOOYOOOOYOOO","OOOOOYYOOOOO","OOYOYYYYOYOO","OOOYYYYYYOOO","BOOOOOOOOOOB","BBOOOOOOOOBB"] });
+pictures.push({ name: "Mushroom (12 x 12)", rows: ["BBBBRRRRBBBB","BBRRRRRRRRBB","BRRWWRRWWRRB","RRRWWRRWWRRR","RWRRRRRRRRWR","RRRRRWWRRRRR","RRRRRRRRRRRR","BBBWWWWWWBBB","BBBWWWWWWBBB","BBBWVWWVWBBB","BBBWWWWWWBBB","BBWWWWWWWWBB"] });
+pictures.push({ name: "Pepper (12 x 12)", rows: ["BBBBBGGBBBBB","BBBBGGGGBBBB","BBRRRGGRRRBB","BRRRRRRRRRRB","RRRRRRRRRRRR","RWRRRRRRRRWR","RWRRRRRRRRWR","RRRRRRRRRRRR","RRRRRRRRRRRR","BRRRRRRRRRRB","BRRRRBBRRRRB","BBRRBBBBRRBB"] });
+pictures.push({ name: "Avocado (12 x 12)", rows: ["BBBBGGGGBBBB","BBBGYYYYGBBB","BBBGYYYYGBBB","BBGYYYYYYGBB","BBGYYYYYYGBB","BGYYYYYYYYGB","BGYYOOOOYYGB","BGYOOOOOOYGB","BGYOOOOOOYGB","BGYYOOOOYYGB","BBGYYYYYYGBB","BBBGGGGGGBBB"] });
+pictures.push({ name: "Tiger (12 x 12)", rows: ["BOOBBBBBBOOB","BOOOOOOOOOOB","OOOOVOOVOOOO","OOOOOOOOOOOO","VOOWVOOVWOOV","OOOOOOOOOOOO","VOOOOWWOOOOV","OOOWWPPWWOOO","VOOWWWWWWOOV","BOOOWWWWOOOB","BBOOOOOOOOBB","BBBOOOOOOBBB"] });
+pictures.push({ name: "Dog (12 x 12)", rows: ["BBBWWWWWWBBB","OOWWWWWWWWOO","OOWWWWWWWWOO","OOWVWWWWVWOO","OOWWWWWWWWOO","OOWWWWWWWWOO","BOWWWVVWWWOB","BBWWWWWWWWBB","BBWWWRRWWWBB","BBBWWRRWWBBB","BBBBWWWWBBBB","BBBBBBBBBBBB"] });
+pictures.push({ name: "Chicken (12 x 12)", rows: ["BBBBBRRBBBBB","BBBBRRRRBBBB","BBBWWWWWWBBB","BBWWWWWWWWBB","BBWVWWWWVWBB","BBWWWYYWWWBB","BWWWWRRWWWWB","WWWWWWWWWWWW","WWWWWWWWWWWW","BWWWWWWWWWWB","BBWWWWWWWWBB","BBBOOBBOOBBB"] });
+pictures.push({ name: "Radish (12 x 12)", rows: ["BBGBBGGBBGBB","BBBGBGGBGBBB","BBBBGGGGBBBB","BBBPPPPPPBBB","BBPPPPPPPPBB","BPPPPPPPPPPB","BPPPPPPPPPPB","BBWWWWWWWWBB","BBBWWWWWWBBB","BBBBWWWWBBBB","BBBBBWWBBBBB","BBBBBBBBBBBB"] });
 
 // ---------- Settings and game variables ----------
 let slotCount = 5;
@@ -198,7 +239,7 @@ const PILE_COLS = 5; // how many spools can be picked at the start (the width of
 // The campaign. "pic" is the picture number (0 = Heart, 1 = Smiley, 2 = Flower,
 // 3 = Mushroom, 4 = Apple). To make your own level, add a line here.
 const levels = [
-  { pic: "Heart (6 x 6)", slots: 6, cap: 4 },     // 6x6 block
+  { pic: "Heart (6 x 6)", slots: 6, cap: 4 },     // 1-15: 6 x 6
   { pic: "Star (6 x 6)", slots: 6, cap: 4 },
   { pic: "Apple (6 x 6)", slots: 5, cap: 4 },
   { pic: "Fish (6 x 6)", slots: 5, cap: 4 },
@@ -213,28 +254,88 @@ const levels = [
   { pic: "Apple (6 x 6)", slots: 2, cap: 4 },
   { pic: "Cat (6 x 6)", slots: 2, cap: 4 },
   { pic: "Mushroom (6 x 6)", slots: 2, cap: 4 },
-  { pic: 0, slots: 6, cap: 4 },   // 8x8
-  { pic: 1, slots: 6, cap: 4 },
-  { pic: 2, slots: 6, cap: 4 },
-  { pic: 5, slots: 6, cap: 4 },
-  { pic: 3, slots: 5, cap: 4 },
-  { pic: 6, slots: 5, cap: 4 },
-  { pic: 7, slots: 5, cap: 4 },
-  { pic: 8, slots: 5, cap: 4 },
-  { pic: 9, slots: 5, cap: 4 },
-  { pic: 11, slots: 5, cap: 4 },
-  { pic: 10, slots: 5, cap: 4 },
-  { pic: 4, slots: 6, cap: 4 },   // 10x10
-  { pic: 4, slots: 5, cap: 4 },
-  { pic: 13, slots: 8, cap: 4 },  // 12x12
-  { pic: 13, slots: 6, cap: 4 },
-  { pic: 14, slots: 12, cap: 4 }, // 16x16
-  { pic: 14, slots: 10, cap: 4 },
-  { pic: 14, slots: 8, cap: 4 },
-  { pic: 14, slots: 6, cap: 4 },
-  { pic: 12, slots: 12, cap: 4 }, // 20x20
-  { pic: 12, slots: 10, cap: 4 },
-  { pic: 12, slots: 8, cap: 4 }
+  { pic: "Star", slots: 6, cap: 4 },              // 16-30: 8 x 8
+  { pic: "Heart", slots: 6, cap: 4 },
+  { pic: "Fish", slots: 5, cap: 4 },
+  { pic: "Duck", slots: 5, cap: 4 },
+  { pic: "Bunny", slots: 5, cap: 4 },
+  { pic: "Cat", slots: 4, cap: 4 },
+  { pic: "Mushroom", slots: 4, cap: 4 },
+  { pic: "Smiley", slots: 4, cap: 4 },
+  { pic: "Pig", slots: 4, cap: 4 },
+  { pic: "Penguin", slots: 4, cap: 4 },
+  { pic: "Butterfly", slots: 4, cap: 4 },
+  { pic: "Tree", slots: 3, cap: 4 },
+  { pic: "Frog", slots: 4, cap: 4 },
+  { pic: "Flower", slots: 4, cap: 4 },
+  { pic: "Ladybug", slots: 3, cap: 4 },
+  { pic: "Crab (9 x 9)", slots: 6, cap: 4 },      // 31-45: 9 x 9
+  { pic: "Octopus (9 x 9)", slots: 6, cap: 4 },
+  { pic: "Turtle (9 x 9)", slots: 6, cap: 4 },
+  { pic: "Bee (9 x 9)", slots: 6, cap: 4 },
+  { pic: "Owl (9 x 9)", slots: 6, cap: 4 },
+  { pic: "Bear (9 x 9)", slots: 6, cap: 4 },
+  { pic: "Chick (9 x 9)", slots: 5, cap: 4 },
+  { pic: "Fox (9 x 9)", slots: 6, cap: 4 },
+  { pic: "Crab (9 x 9)", slots: 2, cap: 4 },
+  { pic: "Turtle (9 x 9)", slots: 4, cap: 4 },
+  { pic: "Owl (9 x 9)", slots: 4, cap: 4 },
+  { pic: "Octopus (9 x 9)", slots: 2, cap: 4 },
+  { pic: "Bear (9 x 9)", slots: 4, cap: 4 },
+  { pic: "Fox (9 x 9)", slots: 4, cap: 4 },
+  { pic: "Bee (9 x 9)", slots: 4, cap: 4 },
+    { pic: "Apple (10 x 10)", slots: 8, cap: 4 },   // 46-60: 10 x 10
+  { pic: "Strawberry (10 x 10)", slots: 7, cap: 4 },
+  { pic: "Corn (10 x 10)", slots: 5, cap: 4 },
+  { pic: "Pear (10 x 10)", slots: 4, cap: 4 },
+  { pic: "Panda (10 x 10)", slots: 3, cap: 4 },
+  { pic: "Lion (10 x 10)", slots: 3, cap: 4 },
+  { pic: "Cherry (10 x 10)", slots: 7, cap: 4 },
+  { pic: "Apple (10 x 10)", slots: 4, cap: 4 },
+  { pic: "Carrot (10 x 10)", slots: 4, cap: 4 },
+  { pic: "Watermelon (10 x 10)", slots: 8, cap: 4 },
+  { pic: "Corn (10 x 10)", slots: 3, cap: 4 },
+  { pic: "Cherry (10 x 10)", slots: 6, cap: 4 },
+  { pic: "Strawberry (10 x 10)", slots: 4, cap: 4 },
+  { pic: "Carrot (10 x 10)", slots: 3, cap: 4 },
+  { pic: "Watermelon (10 x 10)", slots: 6, cap: 4 },
+  { pic: "Tomato (11 x 11)", slots: 8, cap: 4 },  // 61-75: 11 x 11
+  { pic: "Pineapple (11 x 11)", slots: 7, cap: 4 },
+  { pic: "Eggplant (11 x 11)", slots: 6, cap: 4 },
+  { pic: "Grapes (11 x 11)", slots: 6, cap: 4 },
+  { pic: "Orange (11 x 11)", slots: 4, cap: 4 },
+  { pic: "Monkey (11 x 11)", slots: 6, cap: 4 },
+  { pic: "Broccoli (11 x 11)", slots: 7, cap: 4 },
+  { pic: "Eggplant (11 x 11)", slots: 5, cap: 4 },
+  { pic: "Monkey (11 x 11)", slots: 5, cap: 4 },
+  { pic: "Tomato (11 x 11)", slots: 5, cap: 4 },
+  { pic: "Broccoli (11 x 11)", slots: 6, cap: 4 },
+  { pic: "Grapes (11 x 11)", slots: 4, cap: 4 },
+  { pic: "Cow (11 x 11)", slots: 8, cap: 4 },
+  { pic: "Pineapple (11 x 11)", slots: 4, cap: 4 },
+  { pic: "Cow (11 x 11)", slots: 7, cap: 4 },
+  { pic: "Pepper (12 x 12)", slots: 8, cap: 4 },  // 76-90: 12 x 12
+  { pic: "Pumpkin (12 x 12)", slots: 8, cap: 4 },
+  { pic: "Dog (12 x 12)", slots: 8, cap: 4 },
+  { pic: "Frog (12 x 12)", slots: 8, cap: 4 },
+  { pic: "Chicken (12 x 12)", slots: 7, cap: 4 },
+  { pic: "Avocado (12 x 12)", slots: 6, cap: 4 },
+  { pic: "Radish (12 x 12)", slots: 8, cap: 4 },
+  { pic: "Tiger (12 x 12)", slots: 5, cap: 4 },
+  { pic: "Mushroom (12 x 12)", slots: 6, cap: 4 },
+  { pic: "Pumpkin (12 x 12)", slots: 5, cap: 4 },
+  { pic: "Tiger (12 x 12)", slots: 4, cap: 4 },
+  { pic: "Frog (12 x 12)", slots: 5, cap: 4 },
+  { pic: "Avocado (12 x 12)", slots: 4, cap: 4 },
+  { pic: "Radish (12 x 12)", slots: 5, cap: 4 },
+  { pic: "Chicken (12 x 12)", slots: 4, cap: 4 },
+  { pic: "Frog (16 x 16)", slots: 12, cap: 4 },   // 50-53: 16 x 16
+  { pic: "Frog (16 x 16)", slots: 10, cap: 4 },
+  { pic: "Frog (16 x 16)", slots: 8, cap: 4 },
+  { pic: "Frog (16 x 16)", slots: 6, cap: 4 },
+  { pic: "Frog (20 x 20)", slots: 12, cap: 4 },   // 54-56: 20 x 20
+  { pic: "Frog (20 x 20)", slots: 10, cap: 4 },
+  { pic: "Frog (20 x 20)", slots: 8, cap: 4 }
 ];
 
 let currentLevel = -1;  // -1 means free play
@@ -491,6 +592,11 @@ function solve(start, limit, maxMs) {
   return { result: ok ? "yes" : (gaveUp ? "unknown" : "no"), move: firstMove };
 }
 
+// A short text that describes the level being built
+function layoutKey() {
+  return pictures[pictureIndex].name + "|" + slotCount + "|" + capacity;
+}
+
 // Shuffles the spools again and again until the solver finds a way to win.
 // In a level, attempt number n always gives the same layout.
 function generateState() {
@@ -504,7 +610,8 @@ function generateState() {
   // A level that was solved before: rebuild the same layout
   if (currentLevel >= 0) {
     const saved = progress.seeds[currentLevel];
-    if (saved !== undefined && saved !== null) {
+        if (saved !== undefined && saved !== null &&
+        progress.keys && progress.keys[currentLevel] === layoutKey()) {
       const rand = makeRng(levelSeed(currentLevel, saved));
       const s = buildState(size, cells, shuffle(spools.slice(), rand));
       return { state: s, proven: true, attempt: saved };
@@ -751,6 +858,7 @@ function loadGame() {
     if (data.progress) {
       progress.stars = data.progress.stars || [];
       progress.seeds = data.progress.seeds || [];
+      progress.keys = data.progress.keys || [];
     }
   } catch (e) {}
 }
@@ -951,6 +1059,8 @@ function newLayout() {
   proven = made.proven;
   if (currentLevel >= 0 && made.proven && made.attempt !== null) {
     progress.seeds[currentLevel] = made.attempt;
+        if (!progress.keys) progress.keys = [];
+    progress.keys[currentLevel] = layoutKey();
   }
   saveGame();
   startPlay();
