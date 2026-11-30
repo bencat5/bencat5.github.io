@@ -109,8 +109,9 @@ let proven = false;    // did the solver find a way to win?
 let history = [];      // snapshots, used by Undo
 let moves = 0;
 let wins = 0;
-let busy = false;      // true while yarn is being pulled
-let gameOver = false;
+let pulling = false;   // true while the yarn-pulling loop is running
+let pullToken = 0;     // changes to stop an old pulling loop
+const PULL_DELAY = 70; // milliseconds between yarn pieces (smaller = faster)let gameOver = false;
 let levelId = 0;       // changes whenever a level starts
 let hintIndex = -1;    // which pile spool is highlighted by Hint
 let pixelEls = [];     // the pixel squares on the screen
@@ -586,19 +587,23 @@ function loadGame() {
 
 // ---------- Part 4d: playing ----------
 function tapSpool(i) {
-  if (busy || gameOver) return;
+  if (gameOver) return;
   const sp = state.pile[i];
   if (!sp) return;
+  const spoolEl = pileEl.querySelector('[data-index="' + i + '"]');
 
   if (!isOpenSpool(state.pile, state.cols, state.rows, i)) {
     statusEl.textContent = "That spool is covered. Pick one from the edge.";
     soundBlocked();
-    shake(pileEl.querySelector('[data-index="' + i + '"]'));
+    shake(spoolEl);
     return;
   }
   if (freeSlotIndex(state) === -1) {
-    statusEl.textContent = "All slots are full!";
+    statusEl.textContent = pulling
+      ? "Slots are full! Wait for a spool to finish."
+      : "All slots are full!";
     soundBlocked();
+    shake(spoolEl);
     return;
   }
 
@@ -613,22 +618,23 @@ function tapSpool(i) {
   renderSlots();
   renderPile();
   updateInfo();
-  runPulls();
+  startPulling();
 }
 
-// Pulls yarn one piece at a time, so you can watch it happen
-function runPulls() {
-  busy = true;
-  const myLevel = levelId;
+// Pulls yarn one piece at a time. If it is already running,
+// it simply carries on and also uses the newly picked spool.
+function startPulling() {
+  if (pulling) return;
+  pulling = true;
+  const myToken = ++pullToken;
   let count = 0;
 
   function tick() {
-    if (myLevel !== levelId) return; // the player restarted meanwhile
+    if (myToken !== pullToken) return; // Undo or Restart stopped this loop
 
-    // Where is the pixel on the screen? Ask before it shrinks.
     const e = pullOne(state);
     if (e === null) {
-      busy = false;
+      pulling = false;
       afterPulls();
       return;
     }
@@ -641,10 +647,10 @@ function runPulls() {
     else soundPull(count);
     renderSlots();
     updateInfo();
-    setTimeout(tick, 90);
+    setTimeout(tick, PULL_DELAY);
   }
 
-  setTimeout(tick, 150);
+  setTimeout(tick, 60);
 }
 
 function afterPulls() {
@@ -685,7 +691,7 @@ function win() {
 }
 
 function undo() {
-  if (busy || history.length === 0 || state.left === 0) return;
+  if (history.length === 0 || state.left === 0) return;
   const snap = history.pop();
   state = snap.state;
   moves = snap.moves;
@@ -693,17 +699,29 @@ function undo() {
   hintIndex = -1;
   statusEl.textContent = "";
   undosUsed++;
+
+  pulling = false;
+  pullToken++;      // stops the old pulling loop
   syncBoard();
   renderSlots();
   renderPile();
   updateInfo();
+  startPulling();   // carries on from the restored position
 }
 
 function hint() {
-  if (busy || gameOver) return;
+  if (gameOver) return;
   statusEl.textContent = "Thinking...";
   setTimeout(function () {
-    const r = solve(cloneState(state), 4000);
+    // Look ahead: let all the current pulling finish on a copy first
+    const copy = cloneState(state);
+    settle(copy);
+    if (copy.left === 0) {
+      statusEl.textContent = "You are about to win!";
+      return;
+    }
+
+    const r = solve(copy, 4000);
     if (r.result === "yes" && r.move !== null) {
       hintsUsed++;
       hintIndex = r.move;
@@ -723,8 +741,8 @@ function startPlay() {
   state = cloneState(initial);
   history = [];
   moves = 0;
-  busy = false;
-  gameOver = false;
+  pulling = false;
+  pullToken++;gameOver = false;
   hintIndex = -1;
   winEl.classList.add("hidden");
   undosUsed = 0;
