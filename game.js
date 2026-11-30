@@ -136,6 +136,7 @@ const winNextBtn = document.getElementById("winNext");
 const levelsMenu = document.getElementById("levelsMenu");
 const levelsGrid = document.getElementById("levelsGrid");
 const levelsTotalEl = document.getElementById("levelsTotal");
+const settingsMenu = document.getElementById("settingsMenu");
 
 // ---------- Part 2: the rules ----------
 // "state" holds everything about a game:
@@ -459,6 +460,11 @@ function syncBoard() {
 
 function renderSlots() {
   slotsEl.innerHTML = "";
+  // Up to 6 slots in one row. More than that go in two rows.
+  const n = state.slots.length;
+  const perRow = n <= 6 ? n : Math.ceil(n / 2);
+  slotsEl.style.gridTemplateColumns = "repeat(" + perRow + ", minmax(0, 46px))";
+
   for (const sp of state.slots) {
     const slot = document.createElement("div");
     slot.className = "slot";
@@ -469,7 +475,6 @@ function renderSlots() {
 
 function renderPile() {
   pileEl.innerHTML = "";
-  pileEl.style.gridTemplateColumns = "repeat(" + state.cols + ", 1fr)";
   for (let i = 0; i < state.pile.length; i++) {
     const sp = state.pile[i];
     const cell = document.createElement("div");
@@ -484,6 +489,23 @@ function renderPile() {
     }
     pileEl.appendChild(cell);
   }
+  fitPile();
+}
+
+// Picks the biggest spool size that lets the whole pile fit in its space
+function fitPile() {
+  if (!state) return;
+  const gap = 4;
+  const w = pileEl.clientWidth - 12;   // minus the padding
+  const h = pileEl.clientHeight - 12;
+  const size = Math.max(22, Math.min(
+    (w - gap * (state.cols - 1)) / state.cols,
+    (h - gap * (state.rows - 1)) / state.rows,
+    64
+  ));
+  pileEl.style.gridTemplateColumns = "repeat(" + state.cols + ", " + size + "px)";
+  pileEl.style.gridAutoRows = size + "px";
+  pileEl.style.setProperty("--cell", size + "px");
 }
 
 function updateInfo() {
@@ -714,7 +736,7 @@ function startPlay() {
   noteEl.textContent = proven
     ? "Checked: this layout can be won ✓"
     : "No winning order found in time. It may be impossible. Press New layout.";
-
+  if (!proven) statusEl.textContent = "May be impossible. Open ⚙ and press New layout.";
   buildBoard();
   renderSlots();
   renderPile();
@@ -846,6 +868,20 @@ document.getElementById("levelsReset").addEventListener("click", resetProgress);
 pictureSelect.addEventListener("change", freePlay);
 slotsSelect.addEventListener("change", freePlay);
 capSelect.addEventListener("change", freePlay);
+
+function closeSettings() {
+  settingsMenu.classList.add("hidden");
+}
+
+document.getElementById("settingsBtn").addEventListener("click", function () {
+  settingsMenu.classList.remove("hidden");
+});
+document.getElementById("settingsClose").addEventListener("click", closeSettings);
+document.getElementById("shuffle").addEventListener("click", closeSettings);
+document.getElementById("nextPic").addEventListener("click", closeSettings);
+
+// Fit the spool pile again if the screen changes (rotating, browser bars)
+window.addEventListener("resize", fitPile);
 
 loadGame();
 updateStats();
